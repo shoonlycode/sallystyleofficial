@@ -1,6 +1,8 @@
 # sally_style
 
-苔テラリウム作品を紹介するサイト「sally_style」のリポジトリです。GitHub Pages で公開しています。
+苔テラリウム作品を紹介するサイト「sally_style」のリポジトリです。Cloudflare（Workers）で公開しています。GitHub の main ブランチに push すると、自動でサイトに反映されます。
+
+公開URL：https://sallystyleofficial.sally-style-question-form.workers.dev/
 
 ## ファイル構成
 
