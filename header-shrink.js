@@ -1,8 +1,8 @@
-window.addEventListener('scroll', function() {
+(function () {
   const header = document.querySelector('header');
-  if (window.scrollY > 50) {
-    header.classList.add('shrink');
-  } else {
-    header.classList.remove('shrink');
+  function onScroll() {
+    header.classList.toggle('shrink', window.scrollY > 50);
   }
-});
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // 途中までスクロールした状態で再読み込みしたとき用
+})();

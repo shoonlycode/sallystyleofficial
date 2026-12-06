@@ -27,6 +27,7 @@
     <h2>世界にひとつの、小さな自然</h2>
     <p>「わたしらしさを詰め込んだ苔の小宇宙」</p>
     <div class="slider-container">
+      <div class="slider-viewport">
       <div class="slider">
         <!-- 作品アイテム（15個） -->
         <div class="item"><img src="https://c.p02.c4a.im/user/4054584/exhibits/11492365/0_fe10685c7fcb7298d0b982c3e6106f2f?d=583x585" alt="作品1"><h3>光と影の森</h3><p>どこか懐かしく、静かな癒しを届けてくれる。</p></div>
@@ -44,6 +45,7 @@
         <div class="item"><img src="https://c.p02.c4a.im/user/4054584/exhibits/11545114/0_9f60ec00d158df119a508b4ced11f5fa?d=583x585" alt="作品13"><h3>妖精たちの遊び場⑪</h3></div>
         <div class="item"><img src="https://c.p02.c4a.im/user/4054584/exhibits/11533093/0_c45994eec367cf1f72e5dafbe5520d20?d=583x585" alt="作品14"><h3>妖精たちの遊び場⑩</h3></div>
         <div class="item"><img src="https://c.p02.c4a.im/user/4054584/exhibits/11515751/0_7bff3e5a52549b1406d42c6a344cbc5a?d=583x585" alt="作品15"><h3>森の鼓動 大</h3></div>
+      </div>
       </div>
       <button class="prev" aria-label="前へ">‹</button>
       <button class="next" aria-label="次へ">›</button>
@@ -81,53 +83,95 @@
 
   <!-- スライダーJS -->
   <script>
-    const slider = document.querySelector('.slider');
-    const items = document.querySelectorAll('.item');
-    const prevBtn = document.querySelector('.prev');
-    const nextBtn = document.querySelector('.next');
-    let index = 0;
-    let autoScrollInterval;
+    (function () {
+      const container = document.querySelector('.slider-container');
+      const viewport = container.querySelector('.slider-viewport');
+      const slider = container.querySelector('.slider');
+      const items = slider.querySelectorAll('.item');
+      const prevBtn = container.querySelector('.prev');
+      const nextBtn = container.querySelector('.next');
+      const CARD_W = 260;   // 作品カードの基本の幅
+      const CARD_W_MAX = 300; // 1枚だけ表示するときの最大幅
+      const GAP = 24;       // カードの間隔
+      const INTERVAL = 3000; // 自動で進む間隔（ミリ秒）
+      let index = 0;
+      let perView = 1;
+      let step = CARD_W + GAP;
+      let timer = null;
+      let hovering = false;
 
-    function updateSlider() {
-      const offset = -index * 300; // itemの幅
-      slider.style.transform = `translateX(${offset}px)`;
-    }
+      function maxIndex() {
+        return Math.max(0, items.length - perView);
+      }
 
-    function startAutoScroll() {
-      autoScrollInterval = setInterval(() => {
-        index = (index + 1) % items.length;
-        updateSlider();
-      }, 3000);
-    }
+      function update(animate) {
+        slider.style.transition = animate === false ? 'none' : 'transform 0.4s ease';
+        slider.style.transform = 'translateX(' + (-index * step) + 'px)';
+      }
 
-    function stopAutoScroll() {
-      clearInterval(autoScrollInterval);
-    }
+      // 画面幅に「まるごと入る枚数」だけ見えるように幅を計算する
+      function layout() {
+        const cs = getComputedStyle(container);
+        const avail = container.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        perView = Math.max(1, Math.min(items.length, Math.floor((avail + GAP) / (CARD_W + GAP))));
+        const cardW = perView === 1 ? Math.min(CARD_W_MAX, avail) : CARD_W;
+        items.forEach(function (it) { it.style.width = cardW + 'px'; });
+        step = cardW + GAP;
+        viewport.style.width = (perView * cardW + (perView - 1) * GAP) + 'px';
+        index = Math.min(index, maxIndex());
+        update(false);
+      }
 
-    prevBtn.addEventListener('click', () => {
-      index = (index - 1 + items.length) % items.length;
-      updateSlider();
-      stopAutoScroll();
+      // 1枚ずつ動かす。端まで行ったら反対の端へ戻る
+      function go(dir) {
+        const m = maxIndex();
+        if (dir > 0) index = index >= m ? 0 : index + 1;
+        else index = index <= 0 ? m : index - 1;
+        update(true);
+      }
+
+      function stopAutoScroll() {
+        clearInterval(timer);
+        timer = null;
+      }
+
+      // タイマーが重ならないよう、必ず前のタイマーを止めてから始める
+      function startAutoScroll() {
+        stopAutoScroll();
+        if (hovering || document.hidden) return;
+        timer = setInterval(function () { go(1); }, INTERVAL);
+      }
+
+      prevBtn.addEventListener('click', function () { go(-1); startAutoScroll(); });
+      nextBtn.addEventListener('click', function () { go(1); startAutoScroll(); });
+
+      // マウスがスライダー上にあるときは自動で進まない
+      container.addEventListener('mouseenter', function () { hovering = true; stopAutoScroll(); });
+      container.addEventListener('mouseleave', function () { hovering = false; startAutoScroll(); });
+
+      // スマホ：左右にスワイプで1枚ずつ動かす
+      let touchX = null;
+      viewport.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+      viewport.addEventListener('touchend', function (e) {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1); startAutoScroll(); }
+      }, { passive: true });
+
+      // 別のタブを見ている間は止める
+      document.addEventListener('visibilitychange', startAutoScroll);
+
+      // 画面サイズが変わったら計算し直す
+      let resizeRaf = null;
+      window.addEventListener('resize', function () {
+        cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(layout);
+      });
+
+      layout();
       startAutoScroll();
-    });
-
-    nextBtn.addEventListener('click', () => {
-      index = (index + 1) % items.length;
-      updateSlider();
-      stopAutoScroll();
-      startAutoScroll();
-    });
-
-    slider.style.display = 'flex';
-    slider.style.transition = 'transform 0.3s ease';
-
-    // マウスがスライダー上にあるときは自動スクロールを止める
-    slider.parentElement.addEventListener('mouseenter', stopAutoScroll);
-    slider.parentElement.addEventListener('mouseleave', startAutoScroll);
-
-    // 初期表示
-    updateSlider();
-    startAutoScroll();
+    })();
   </script>
   <!-- ヘッダー縮小JS（外部化推奨） -->
   <script src="header-shrink.js"></script>
