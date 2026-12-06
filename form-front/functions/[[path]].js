@@ -47,7 +47,7 @@ export async function onRequest({ request, env }) {
   const headers = new Headers(request.headers);
   headers.delete('cf-access-authenticated-user-email');
   let email = null;
-  try { email = await verifiedEmail(request, env.TEAM_DOMAIN); } catch (e) { console.log('jwt check failed', String(e)); }
+  try { email = await verifiedEmail(request, env.TEAM_DOMAIN || 'https://purple-paper-d399.cloudflareaccess.com'); } catch (e) { console.log('jwt check failed', String(e)); }
   if (email) headers.set('cf-access-authenticated-user-email', email);
   return env.APP.fetch(new Request(request, { headers }));
 }
