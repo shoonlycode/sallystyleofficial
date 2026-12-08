@@ -1,0 +1,31 @@
+// Cloudflare Worker の設定ファイル
+// このフォルダで `npm run deploy` すると、この設定で公開されます。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sally-style-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // worker-mailer（メール送信の部品）が使うので必要
+  "compatibility_flags": ["nodejs_compat"],
+
+  // データベース（D1 = 中身は SQLite）
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sally-style-contact",
+      // ↓ `npx wrangler d1 create sally-style-contact` で表示される database_id に書きかえる
+      "database_id": "ここにdatabase_idを入れる"
+    }
+  ],
+
+  // 秘密ではない設定値（秘密の値は `npx wrangler secret put 名前` で入れる）
+  "vars": {
+    "SHOP_NAME": "sally_style",
+    "SITE_URL": "https://sallystyleofficial.sally-style-question-form.workers.dev/",
+    // フォームを置いてよいサイト（カンマ区切り）。ここ以外のページからの送信は受け付けない
+    "ALLOWED_ORIGINS": "https://sallystyleofficial.sally-style-question-form.workers.dev,https://sallystyle.pages.dev,https://*.sallystyle.pages.dev,https://shoonlycode.github.io"
+  },
+
+  // ログを Cloudflare の画面で見られるようにする
+  "observability": { "enabled": true }
+}

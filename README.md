@@ -10,7 +10,7 @@
 - `moss.css`：サイトのデザイン
 - `header-shrink.js`：スクロールに合わせてヘッダーを小さくするスクリプト
 - `contact.html`、`contact.css`、`contact.js`：お問い合わせフォームのページ
-- `contact-backend/`：お問い合わせを受け取り、LINE に通知してメールで返信する Google Apps Script
+- `contact-worker/`：お問い合わせを受け取り、データベース（D1）に保存して LINE に通知し、LINE からの返信をメールで送る Cloudflare Worker（サイトとは別に `npm run deploy` で公開）
 - `docs/お問い合わせフォーム_セットアップ手順.md`：お問い合わせフォームの設定手順
 - `top.png`、`moss2.webp` 〜 `moss5.webp`：サイトで使う画像
 

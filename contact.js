@@ -1,7 +1,8 @@
 // お問い合わせフォームの動き
 //
 // ▼ ここだけ書きかえてください ▼
-// Google Apps Script を「ウェブアプリ」として公開したときの URL（https://script.google.com/macros/s/.../exec）
+// お問い合わせ Worker（contact-worker フォルダ）を公開したときの URL の後ろに /api/contact を付けたもの
+// 例：https://sally-style-contact.あなたのサブドメイン.workers.dev/api/contact
 // 空のままだと「準備中」の表示になり、今までの Google フォームへ案内します。
 const CONTACT_ENDPOINT = '';
 // ▲ ここまで ▲
@@ -87,7 +88,7 @@ const CONTACT_ENDPOINT = '';
     submitBtn.textContent = '送信中…';
 
     try {
-      // Content-Type を付けない（text/plain）ことで、Apps Script にそのまま届く
+      // Content-Type を付けない（text/plain）と、ブラウザの事前確認（プリフライト）が省けて速い
       const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         body: JSON.stringify(data),
