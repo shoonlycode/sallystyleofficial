@@ -2,7 +2,7 @@
 
 苔テラリウム作品を紹介するサイト「sally_style」のリポジトリです。Cloudflare（Workers）で公開しています。GitHub の main ブランチに push すると、自動でサイトに反映されます。
 
-公開URL：https://sallystyleofficial.sally-style-question-form.workers.dev/
+公開URL：https://sallystyleofficial.uralab.workers.dev/ (旧URL sallystyle.pages.dev は pages-redirect/ で新URLへ転送)
 
 ## ファイル構成
 
