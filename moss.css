@@ -285,6 +285,7 @@ footer {
 /* 見える範囲。はみ出した作品・途中で切れる作品は見せない（幅はJSで計算） */
 .slider-viewport {
   overflow: hidden;
+  max-width: 100%; /* 画面の向きを変えたときに、前の幅が残ってはみ出さないように */
   margin: 0 auto;
   padding: 8px 0 12px; /* カードの影が切れないように */
 }
