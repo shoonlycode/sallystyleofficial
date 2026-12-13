@@ -1,0 +1,9 @@
+# ローカルで試すとき（npm run dev）用の秘密の値。
+# このファイルを「.dev.vars」という名前でコピーして使う（.dev.vars は GitHub に上げない）。
+LINE_CHANNEL_ACCESS_TOKEN=
+LINE_CHANNEL_SECRET=
+LINE_ADMIN_USER_ID=
+GMAIL_ADDRESS=
+GMAIL_APP_PASSWORD=
+# log にすると、メールを送らずにログに出すだけになる（テスト用）
+MAIL_MODE=log
