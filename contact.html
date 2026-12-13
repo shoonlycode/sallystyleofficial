@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ | sally_style</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="moss.css">
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body class="contact-page">
+  <!-- ヘッダー（トップページと同じ見た目） -->
+  <header>
+    <div class="header-left">
+      <h1><a href="index.html" class="header-home">sally_style</a></h1>
+      <p>手のひらに広がる、小さな自然の世界</p>
+    </div>
+    <a href="contact.html" class="contact-link" aria-current="page">お問い合わせ</a>
+  </header>
+
+  <main class="contact-main">
+    <section class="contact-card">
+      <h2>お問い合わせ</h2>
+      <p class="contact-lead">
+        作品のご質問・オーダーのご相談など、お気軽にお送りください。<br>
+        いただいた内容を確認のうえ、ご入力のメールアドレスにお返事いたします。
+      </p>
+
+      <!-- 送信先がまだ設定されていないときに表示（contact.js が切り替える） -->
+      <div class="contact-notice" id="contact-not-ready" hidden>
+        ただいまフォームの準備中です。お手数ですが、
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScXiDmvAN_jeruMJ8ADhWWJoQZUQ1d1gdcaJCghAEYYQc-jew/viewform?usp=dialog" target="_blank" rel="noopener">こちらのフォーム</a>
+        からお問い合わせください。
+      </div>
+
+      <form id="contact-form" class="contact-form-body" novalidate>
+        <div class="field">
+          <label for="cf-name">お名前 <span class="req">必須</span></label>
+          <input type="text" id="cf-name" name="name" maxlength="50" autocomplete="name" required>
+          <p class="field-error" data-for="name"></p>
+        </div>
+
+        <div class="field">
+          <label for="cf-email">メールアドレス <span class="req">必須</span></label>
+          <input type="email" id="cf-email" name="email" maxlength="254" autocomplete="email" inputmode="email" required>
+          <p class="field-help">お返事はこちらのアドレスにお送りします。</p>
+          <p class="field-error" data-for="email"></p>
+        </div>
+
+        <div class="field">
+          <label for="cf-purchase">ご購入場所 <span class="opt">任意</span></label>
+          <select id="cf-purchase" name="purchase">
+            <option value="">選択してください</option>
+            <option>まだ購入していない</option>
+            <option>Creema</option>
+            <option>minne</option>
+            <option>メルカリ</option>
+            <option>ラクマ</option>
+            <option>Yahoo!オークション</option>
+            <option>Instagram（DMでのご注文）</option>
+            <option>その他</option>
+          </select>
+          <p class="field-help">ご購入済みの作品についてのご質問の場合は、お選びください。</p>
+        </div>
+
+        <div class="field">
+          <label for="cf-genre">お問い合わせの種類 <span class="req">必須</span></label>
+          <select id="cf-genre" name="genre" required>
+            <option value="">選択してください</option>
+            <option>オーダー・制作のご相談</option>
+            <option>作品についてのご質問</option>
+            <option>お手入れ・育て方</option>
+            <option>ご購入後のご相談（補修など）</option>
+            <option>納期・発送について</option>
+            <option>その他</option>
+          </select>
+          <p class="field-error" data-for="genre"></p>
+        </div>
+
+        <div class="field">
+          <label for="cf-message">お問い合わせ内容 <span class="req">必須</span></label>
+          <textarea id="cf-message" name="message" rows="8" maxlength="2000" required
+            placeholder="例：レオパ用のテラリウムをオーダーしたいです。サイズや予算の目安を教えてください。"></textarea>
+          <p class="field-count"><span id="cf-count">0</span> / 2000</p>
+          <p class="field-error" data-for="message"></p>
+        </div>
+
+        <!-- 迷惑メール対策（人には見えない欄。ここに入力があると送信しない） -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="cf-website">ウェブサイト</label>
+          <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="contact-submit" id="cf-submit">送信する</button>
+        <p class="form-error" id="cf-form-error" role="alert"></p>
+      </form>
+
+      <!-- 送信完了 -->
+      <div class="contact-done" id="contact-done" hidden tabindex="-1">
+        <h3>送信しました</h3>
+        <p>お問い合わせありがとうございます。<br>
+          内容を確認のうえ、ご入力いただいたメールアドレスにお返事いたします。<br>
+          お返事まで数日いただく場合がございます。</p>
+        <p class="contact-done-no" id="contact-done-no"></p>
+        <a href="index.html" class="button">トップページへ戻る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 sally_style. All rights reserved.</p>
+  </footer>
+
+  <script src="header-shrink.js"></script>
+  <script src="contact.js"></script>
+</body>
+</html>
