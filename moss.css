@@ -1,284 +1,250 @@
-body {
-  margin: 0;
-  font-family: '游明朝', serif;
-  background-color: #f5f5f5;
-  color: #333;
+:root {
+  --leaf: #8eb02d;        /* 明るい黄緑（大きな文字・飾り） */
+  --leaf-button: #74941f; /* ボタン（白い太字が読めるように少しだけ濃く） */
+  --leaf-deep: #61801a;   /* 小さい文字用の少し濃い黄緑（読みやすさのため） */
+  --ink: #2b2b2b;
+  --ink-soft: #666;
+  --tint: #fafafa;
+  --line: #e8ebe0;
+  --en: 'Josefin Sans', 'Yu Gothic', sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Yu Gothic Medium', 'Yu Gothic', YuGothic, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  font-weight: 500;
+  background-color: #fff;
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
+
+/* ---------- ヘッダー ---------- */
 header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   box-sizing: border-box; /* paddingを含めた幅にして横にはみ出さないようにする */
-  background-color: rgb(8, 116, 31);
-  color: #fff;
-  text-align: left;
-  padding: 12px 20px;
-  transition: padding 0.3s ease;
+  background-color: #fff;
+  padding: 16px 32px;
+  transition: padding 0.3s ease, box-shadow 0.3s ease;
   z-index: 1000;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  justify-content: space-between; /* 両端配置に変更 */
+  justify-content: space-between;
   gap: 16px;
 }
 
 .header-left {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  text-decoration: none;
 }
 
-header h1 {
-  margin: 0 0 2px 0;
-  font-size: 25px;
-  font-weight: bold;
+.site-name {
+  font-family: var(--en);
+  font-weight: 600;
+  font-size: 28px;
   line-height: 1.2;
+  color: var(--leaf);
   transition: font-size 0.3s ease;
 }
 
-header p {
-  margin: 0;
-  font-size: 13px;
+.site-catch {
+  font-size: 12px;
   line-height: 1.4;
+  color: var(--ink-soft);
   transition: font-size 0.3s ease;
 }
 
 /* スクロールしたら高さを指定せず、余白と文字を小さくして縮める（文字が切れないように） */
 header.shrink {
-  padding: 6px 20px;
+  padding: 8px 32px;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.07);
 }
-header.shrink h1 {
-  font-size: 20px;
+header.shrink .site-name {
+  font-size: 22px;
 }
-header.shrink p {
+header.shrink .site-catch {
   font-size: 11px;
 }
 
-.hero {
-  background-image: url("https://www.kokerium.com/wp-content/themes/kokerium/assets/images/top/key-visual.png");
-  background-size: cover;
-  background-position: center;
-  padding: 200px 20px 100px;
-  text-align: center;
-  color: rgb(0, 0, 0);
+.site-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 
+.site-menu a {
+  color: var(--leaf-deep);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.site-menu a:hover {
+  color: var(--leaf);
+}
+
+.site-menu .contact-link {
+  background: var(--leaf-button);
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+.site-menu .contact-link:hover {
+  background: var(--leaf-deep);
+  color: #fff;
+}
+
+.menu-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.menu-button span {
+  display: block;
+  height: 2px;
+  background: var(--leaf-deep);
+  border-radius: 2px;
+}
+
+/* ---------- ヒーロー ---------- */
+.hero {
+  max-width: min(1100px, calc(100vw - 220px));
+  margin: 0 auto;
+  padding: 130px 0 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-en {
+  margin: 0 0 28px;
+  font-family: var(--en);
+  font-weight: 300;
+  font-size: clamp(3rem, 6.4vw, 5.4rem);
+  line-height: 1.05;
+  color: var(--leaf);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.hero-lead {
+  margin: 8px 0 32px;
+  color: var(--ink-soft);
+}
+
+/* ガラスのドームのようなアーチ形 */
+.hero-photos {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+  justify-self: end;
+  padding: 0 0 36px 56px;
+  box-sizing: border-box;
+}
+
+.hero-main {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 999px 999px 16px 16px;
+}
+
+.hero-sub {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42%;
+  height: auto;
+  border-radius: 16px;
+  border: 8px solid #fff;
+  box-sizing: border-box;
+}
+
+/* ---------- セクション共通 ---------- */
 .section {
   text-align: center;
-  background-color: #eef1eb;
-  padding: 80px 20px;
+  padding: 100px 20px;
+  scroll-margin-top: 50px;
 }
 
-.gallery {
-  display: flex;
-  overflow-x: auto;
-  gap: 20px;
-  justify-content: center;
-  padding: 20px 0;
-  scroll-snap-type: x mandatory;
+.section-tint {
+  background-color: var(--tint);
 }
 
-.gallery::-webkit-scrollbar {
-  height: 8px;
+.section h2 {
+  margin: 0 0 40px;
+  font-weight: inherit;
 }
-.gallery::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 10px;
+.section h2 .en {
+  display: block;
+  font-family: var(--en);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  line-height: 1.2;
+  color: var(--leaf);
 }
-.gallery::-webkit-scrollbar-track {
-  background: #ccc;
-  border-radius: 10px;
-}
-
-.item {
-  flex: 0 0 auto;
-  width: 250px;
-  background-color: white;
-  padding: 10px;
-  border-radius: 10px;
-  scroll-snap-align: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+.section h2 .ja {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: bold;
 }
 
-.item img {
-  width: 100%;
-  border-radius: 8px;
+.section-lead {
+  margin: -16px 0 24px;
 }
 
 .button {
   display: inline-block;
-  background-color: #4caf50;
-  color: white;
-  padding: 12px 30px;
-  border-radius: 5px;
+  background-color: var(--leaf-button);
+  color: #fff;
+  padding: 12px 36px;
+  border-radius: 999px;
   text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+.button:hover {
+  background-color: var(--leaf-deep);
+}
+.section .button {
   margin-top: 30px;
 }
 
-footer {
-  background-color: #222;
-  color: #ccc;
-  text-align: center;
-  padding: 30px 10px;
-  font-size: 14px;
-}
-
-.contact-form {
-  background-color: #fff;
-  padding: 40px 20px;
-  margin: 80px auto;
-  max-width: 600px;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
-
-.contact-form h2 {
-  margin-bottom: 20px;
-}
-
-.contact-form label {
-  display: block;
-  margin: 15px 0 5px;
-  text-align: left;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-
-.contact-form button {
-  margin-top: 20px;
-  padding: 10px 0;
-  width: 100%; /* ボタンをフォーム幅に合わせる */
-  background-color: #4caf50;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-.sns-fixed {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  top: auto;
-  transform: none;
-  z-index: 999;
-  background-color: #f7f7f7;
-  padding: 12px 10px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.sns-fixed a {
-  position: relative;
-  display: block;
-  margin: 10px 0;
-  color: #444;
-  font-size: 24px;
-  text-decoration: none;
-  transition: background 0.2s;
-  padding: 4px 8px;
-  border-radius: 6px;
-}
-
-/* SNS名の吹き出し */
-.sns-fixed a .sns-label {
-  display: none;
-  position: absolute;
-  right: 110%;
-  top: 50%;
-  transform: translateY(-50%);
-  background: #333;
-  color: #fff;
-  padding: 6px 16px;
-  border-radius: 6px;
-  white-space: nowrap;
-  font-size: 15px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s, right 0.2s;
-  z-index: 1001;
-}
-
-.sns-fixed a:hover .sns-label,
-.sns-fixed a:focus .sns-label {
-  display: block;
-  opacity: 1;
-  right: 105%;
-}
-
-/* 吹き出しの三角 */
-.sns-fixed a .sns-label::after {
-  content: '';
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  transform: translateY(-50%);
-  border-width: 8px 0 8px 10px;
-  border-style: solid;
-  border-color: transparent transparent transparent #333;
-}
-
-/* moss.cssに追記 */
-.external-works {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
-}
-
-.external-frame {
-  width: 100%;
-  max-width: 900px;
-  height: 70vw;
-  max-height: 900px;
-  min-height: 400px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  border: none;
-  margin: 0 auto;
-  display: block;
-}
-
-/* お問い合わせボタンのmargin-leftをリセット */
-.contact-link {
-  background: #fff;
-  color: rgb(8, 116, 31);
-  padding: 8px 18px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-left: 0;
-  margin-right: 0;
-  flex-shrink: 0;      /* 画面が狭くてもボタンがつぶれないように */
-  white-space: nowrap;
-  transition: background 0.2s, color 0.2s;
-  font-size: 15px;
-}
-.contact-link:hover {
-  background: #e0e0e0;
-  color: #333;
-}
-
+/* ---------- 作品スライダー ---------- */
 .slider-container {
   position: relative;
   width: 100%;
-  max-width: 1100px;
+  max-width: min(1100px, calc(100vw - 220px)); /* 右下のSNSバーと矢印ボタンが重ならないように */
   margin: 0 auto;
-  padding: 30px 60px 10px; /* 左右は矢印ボタンの場所 */
+  padding: 10px 60px; /* 左右は矢印ボタンの場所 */
   box-sizing: border-box;
 }
 
@@ -287,7 +253,6 @@ footer {
   overflow: hidden;
   max-width: 100%; /* 画面の向きを変えたときに、前の幅が残ってはみ出さないように */
   margin: 0 auto;
-  padding: 8px 0 12px; /* カードの影が切れないように */
 }
 
 .slider {
@@ -299,123 +264,307 @@ footer {
 .slider .item {
   flex: 0 0 auto;
   width: 260px; /* JSで画面幅に合わせて上書き */
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  padding: 16px 12px;
   box-sizing: border-box;
-  transition: box-shadow 0.2s;
 }
 
-.slider .item h3 {
-  font-size: 1.05rem;
-  margin: 14px 0 6px;
+.item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1; /* 写真の高さをそろえる */
+  object-fit: cover;
+  border-radius: 16px;
 }
 
-/* スライダー矢印ボタン（作品紹介の左右の端・上下中央に置く） */
+.item h3 {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 16px 0 4px;
+}
+
+.item p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* スライダー矢印ボタン（写真の左右の端に置く） */
 .slider-container .prev,
 .slider-container .next {
   position: absolute;
-  top: 50%;
+  top: 140px; /* 写真（260px）の上下中央 */
   transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  background: rgba(8, 116, 31, 0.85);
-  color: #fff;
-  border: none;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color: var(--leaf-deep);
+  border: 1px solid var(--leaf);
   border-radius: 50%;
-  font-size: 2rem;
-  font-weight: bold;
+  font-size: 1.7rem;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 0 4px;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, color 0.2s;
   z-index: 10;
 }
-
 .slider-container .prev:hover,
 .slider-container .next:hover {
-  background: #388e3c;
-  transform: translateY(-50%) scale(1.08);
+  background: var(--leaf-deep);
+  color: #fff;
 }
-
 .slider-container .prev {
   left: 4px;
 }
-
 .slider-container .next {
   right: 4px;
 }
 
-/* PC：右下のSNSバーと矢印ボタンが重ならないように、両側に余白をとる */
-@media (min-width: 1024px) {
-  .slider-container {
-    max-width: min(1100px, calc(100vw - 220px));
-  }
+/* ---------- ショップ ---------- */
+.shop-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: min(960px, calc(100vw - 220px));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
-/* タブレット・スマホ：SNSバーは画面下に横並びにする */
+.shop-list a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 30px 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: border-color 0.2s;
+}
+.shop-list a:hover {
+  border-color: var(--leaf);
+}
+.shop-list i {
+  font-size: 28px;
+  color: var(--leaf);
+}
+
+/* ---------- Instagram・note の埋め込み ---------- */
+.external-works {
+  display: flex;
+  justify-content: center;
+  gap: 24px 32px;
+  flex-wrap: wrap;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.external-frame {
+  width: 100%;
+  max-width: 900px;
+  height: 70vw;
+  max-height: 900px;
+  min-height: 400px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-sizing: border-box;
+  display: block;
+}
+
+/* ---------- フッター ---------- */
+footer {
+  text-align: center;
+  padding: 48px 20px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+footer p {
+  margin: 0;
+}
+footer .footer-name {
+  font-family: var(--en);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--leaf);
+}
+
+/* ---------- SNS・ショップのリンクバー ---------- */
+.sns-fixed {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999;
+  background-color: #fff;
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sns-fixed a {
+  position: relative;
+  display: block;
+  margin: 4px 0;
+  color: var(--leaf-button);
+  font-size: 21px;
+  text-decoration: none;
+  padding: 4px 8px;
+}
+.sns-fixed a:hover {
+  color: var(--leaf-deep);
+}
+
+/* SNS名の吹き出し */
+.sns-fixed a .sns-label {
+  display: none;
+  position: absolute;
+  right: 120%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--leaf-deep);
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 13px;
+  pointer-events: none;
+}
+.sns-fixed a:hover .sns-label,
+.sns-fixed a:focus .sns-label {
+  display: block;
+}
+
+/* ---------- タブレット・スマホ ---------- */
 @media (max-width: 1023px) {
   body {
     padding-bottom: 64px; /* 下のSNSバーでフッターが隠れないように */
   }
+  .hero {
+    max-width: none;
+    padding: 120px 32px 70px;
+    gap: 32px;
+  }
+  .slider-container {
+    max-width: 1100px;
+  }
+  .shop-list {
+    max-width: 720px;
+  }
+  /* SNSバーは画面下に横並びにする */
   .sns-fixed {
     right: 50%;
     bottom: 10px;
     transform: translateX(50%);
     flex-direction: row;
-    padding: 4px 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    padding: 3px 12px;
   }
   .sns-fixed a {
-    margin: 0 4px;
-    font-size: 22px;
+    margin: 0 3px;
   }
   .sns-fixed a .sns-label {
     display: none !important; /* タップ操作では吹き出しを出さない */
   }
 }
 
-/* スマホ */
+@media (max-width: 860px) {
+  header,
+  header.shrink {
+    padding-left: 18px;
+    padding-right: 12px;
+  }
+  .menu-button {
+    display: flex;
+  }
+  .site-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 24px;
+    background: #fff;
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.07);
+  }
+  .site-menu.open {
+    display: flex;
+  }
+  .site-menu a {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 0;
+    text-align: center;
+    font-size: 15px;
+  }
+  .site-menu .contact-link {
+    width: auto;
+    margin-top: 12px;
+    padding: 10px 36px;
+  }
+}
+
 @media (max-width: 600px) {
   header {
-    padding: 10px 14px;
-    gap: 10px;
-  }
-  header h1 {
-    font-size: 20px;
-  }
-  header p {
-    font-size: 11px;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
   header.shrink {
-    padding: 5px 14px;
+    padding-top: 4px;
+    padding-bottom: 4px;
   }
-  header.shrink h1 {
-    font-size: 17px;
+  .site-name {
+    font-size: 24px;
   }
-  header.shrink p {
+  .site-catch {
+    font-size: 11px;
+  }
+  header.shrink .site-name {
+    font-size: 20px;
+  }
+  header.shrink .site-catch {
     font-size: 10px;
   }
-  .contact-link {
-    padding: 6px 12px;
-    font-size: 13px;
-  }
   .hero {
-    padding: 140px 20px 70px;
+    grid-template-columns: 1fr;
+    padding: 96px 24px 56px;
+    text-align: center;
+  }
+  .hero-en {
+    margin-bottom: 16px;
   }
   .hero h1 {
-    font-size: 1.6rem;
+    font-size: 1.3rem;
+  }
+  .hero-lead {
+    font-size: 0.88rem;
+    margin-bottom: 24px;
+  }
+  .hero-photos {
+    justify-self: center;
+    max-width: 320px;
+    padding: 0 0 28px 36px;
   }
   .section {
-    padding: 56px 16px;
+    padding: 68px 16px;
   }
   .slider-container {
-    padding: 20px 44px 10px;
+    padding: 10px 44px;
   }
   .slider-container .prev,
   .slider-container .next {
@@ -428,5 +577,9 @@ footer {
   }
   .slider-container .next {
     right: 0;
+  }
+  .shop-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 }

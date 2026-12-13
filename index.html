@@ -5,27 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>sally_style</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap">
   <link rel="stylesheet" href="moss.css">
 </head>
 <body>
   <!-- ヘッダー -->
   <header>
-    <div class="header-left">
-      <h1>sally_style</h1>
-      <p>手のひらに広がる、小さな自然の世界</p>
-    </div>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLScXiDmvAN_jeruMJ8ADhWWJoQZUQ1d1gdcaJCghAEYYQc-jew/viewform?usp=dialog" class="contact-link" target="_blank" rel="noopener">お問い合わせ</a>
+    <a href="#top" class="header-left">
+      <span class="site-name">sally_style</span>
+      <span class="site-catch">手のひらに広がる、小さな自然の世界</span>
+    </a>
+    <button class="menu-button" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-menu" class="site-menu" aria-label="ページ内メニュー">
+      <a href="#works">作品</a>
+      <a href="#shop">ショップ</a>
+      <a href="#instagram">Instagram</a>
+      <a href="#note">note</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScXiDmvAN_jeruMJ8ADhWWJoQZUQ1d1gdcaJCghAEYYQc-jew/viewform?usp=dialog" class="contact-link" target="_blank" rel="noopener">お問い合わせ</a>
+    </nav>
   </header>
 
-  <!-- ヒーローイメージ -->
+  <main id="top">
+  <!-- ヒーロー -->
   <div class="hero">
-    <h1>苔テラリウム作品紹介</h1>
+    <div class="hero-text">
+      <p class="hero-en" aria-hidden="true">Moss<br>Terrarium</p>
+      <h1>苔テラリウム作品紹介</h1>
+      <p class="hero-lead">「わたしらしさを詰め込んだ苔の小宇宙」</p>
+      <a href="#works" class="button">作品を見る</a>
+    </div>
+    <div class="hero-photos">
+      <img class="hero-main" src="moss2.webp" width="583" height="777" alt="ガラスの器に苔とシダを植えた苔テラリウム">
+      <img class="hero-sub" src="moss4.webp" width="583" height="583" alt="流木と苔の苔テラリウム">
+    </div>
   </div>
 
   <!-- 作品スライダー -->
-  <section class="section">
-    <h2>世界にひとつの、小さな自然</h2>
-    <p>「わたしらしさを詰め込んだ苔の小宇宙」</p>
+  <section class="section" id="works">
+    <h2><span class="en" aria-hidden="true">Works</span><span class="ja">作品紹介</span></h2>
+    <p class="section-lead">世界にひとつの、小さな自然</p>
     <div class="slider-container">
       <div class="slider-viewport">
       <div class="slider">
@@ -53,9 +75,20 @@
     <a href="https://www.creema.jp/c/2020_surrey/item/display" class="button" target="_blank">Creemaでもっと見る</a>
   </section>
 
+  <!-- ショップ -->
+  <section class="section section-tint" id="shop">
+    <h2><span class="en" aria-hidden="true">Shop</span><span class="ja">ショップ</span></h2>
+    <ul class="shop-list">
+      <li><a href="https://www.creema.jp/c/2020_surrey/item/display" target="_blank" rel="noopener"><i class="fas fa-store" aria-hidden="true"></i>Creema</a></li>
+      <li><a href="https://minne.com/@cokemomo-sar" target="_blank" rel="noopener"><i class="fas fa-shopping-basket" aria-hidden="true"></i>minne</a></li>
+      <li><a href="https://jp.mercari.com/user/profile/731635598" target="_blank" rel="noopener"><i class="fas fa-shopping-bag" aria-hidden="true"></i>メルカリ</a></li>
+      <li><a href="https://auctions.yahoo.co.jp/seller/sary15214" target="_blank" rel="noopener"><i class="fas fa-gavel" aria-hidden="true"></i>Yahoo!オークション</a></li>
+    </ul>
+  </section>
+
   <!-- Instagram埋め込み -->
-  <section class="section">
-    <h2>Instagram</h2>
+  <section class="section" id="instagram">
+    <h2><span class="en" aria-hidden="true">Instagram</span><span class="ja">インスタグラム</span></h2>
     <div class="external-works">
       <iframe 
         src="https://www.instagram.com/sally._style/embed" 
@@ -65,8 +98,8 @@
   </section>
 
   <!-- note埋め込み -->
-  <section class="section">
-    <h2>note</h2>
+  <section class="section section-tint" id="note">
+    <h2><span class="en" aria-hidden="true">note</span><span class="ja">ノート</span></h2>
     <div class="external-works">
       <iframe class="note-embed" src="https://note.com/embed/notes/n5a458fd61b34" style="border: 0; display: block; max-width: 99%; width: 494px; padding: 0px; margin: 10px 0px; position: static; visibility: visible;" height="400"></iframe>
       <iframe class="note-embed" src="https://note.com/embed/notes/n9f509e2606c6" style="border: 0; display: block; max-width: 99%; width: 494px; padding: 0px; margin: 10px 0px; position: static; visibility: visible;" height="400"></iframe>
@@ -76,8 +109,11 @@
     <script async src="https://note.com/scripts/embed.js" charset="utf-8"></script>
   </section>
 
+  </main>
+
   <!-- フッター -->
   <footer>
+    <p class="footer-name">sally_style</p>
     <p>&copy; 2025 sally_style. All rights reserved.</p>
   </footer>
 
@@ -171,6 +207,26 @@
 
       layout();
       startAutoScroll();
+    })();
+  </script>
+  <!-- スマホのメニュー開閉 -->
+  <script>
+    (function () {
+      const button = document.querySelector('.menu-button');
+      const menu = document.querySelector('.site-menu');
+      function setOpen(open) {
+        menu.classList.toggle('open', open);
+        button.setAttribute('aria-expanded', String(open));
+      }
+      button.addEventListener('click', function () {
+        setOpen(!menu.classList.contains('open'));
+      });
+      menu.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+      });
     })();
   </script>
   <!-- ヘッダー縮小JS（外部化推奨） -->
