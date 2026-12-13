@@ -9,8 +9,17 @@
 - `index.html`：トップページ（作品紹介）
 - `moss.css`：サイトのデザイン
 - `header-shrink.js`：スクロールに合わせてヘッダーを小さくするスクリプト
+- `for-sale.js`：「販売中の作品」欄を表示するスクリプト
+- `worker/index.js`：Notion のデータベース「販売中の作品」を読んでページに渡す、サーバー側の処理
+- `worker/notion-mock.mjs`：パソコンで確認するときだけ使う見本データ（公開されない）
+- `wrangler.jsonc`：Cloudflare Workers の設定
 - `top.png`、`moss2.webp` 〜 `moss5.webp`：サイトで使う画像
 
 ## 今後の予定
 
 サイトのまわりで使う小さなツール（sally-style-question-form など）も、段階的に作っていく予定です。
+
+## 秘密の値
+
+Notion の合鍵は `NOTION_TOKEN` という名前で Cloudflare のシークレットに入れる。コードや GitHub には書かない。
+パソコンで動かすときは `.dev.vars`（GitHub には載らない）に書く。

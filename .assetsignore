@@ -1,2 +1,13 @@
+# サイトとして公開しないファイル
 pages-redirect
 .git
+.gitignore
+.assetsignore
+.idea
+.wrangler
+.dev.vars*
+.env*
+node_modules
+worker
+wrangler.jsonc
+README.md

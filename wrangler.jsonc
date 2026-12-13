@@ -1,0 +1,16 @@
+// Cloudflare Workers の設定ファイル。
+// main ブランチに push すると、この設定でサイトが公開されます。
+{
+  "name": "sallystyleofficial",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // このフォルダのファイルをそのまま配信する（配信しないものは .assetsignore に書く）
+    "directory": ".",
+    "binding": "ASSETS",
+    // /api/ で始まるURLだけ worker/index.js が答える
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+  // Notion の合鍵（NOTION_TOKEN）はここに書かない。Cloudflare のシークレットに入れる
+}

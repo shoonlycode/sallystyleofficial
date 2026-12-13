@@ -22,6 +22,7 @@
     </button>
     <nav id="site-menu" class="site-menu" aria-label="ページ内メニュー">
       <a href="#works">作品</a>
+      <a href="#for-sale" hidden>販売中</a>
       <a href="#shop">ショップ</a>
       <a href="#instagram">Instagram</a>
       <a href="#note">note</a>
@@ -73,6 +74,12 @@
       <button class="next" aria-label="次へ">›</button>
     </div>
     <a href="https://www.creema.jp/c/2020_surrey/item/display" class="button" target="_blank">Creemaでもっと見る</a>
+  </section>
+
+  <!-- 販売中の作品（中身は for-sale.js が Notion の一覧から作る。1件もなければ出さない） -->
+  <section class="section" id="for-sale" hidden>
+    <h2><span class="en" aria-hidden="true">For Sale</span><span class="ja">販売中の作品</span></h2>
+    <ul class="sale-list"></ul>
   </section>
 
   <!-- ショップ -->
@@ -209,6 +216,9 @@
       startAutoScroll();
     })();
   </script>
+  <!-- 販売中の作品 -->
+  <script src="for-sale.js"></script>
+
   <!-- スマホのメニュー開閉 -->
   <script>
     (function () {

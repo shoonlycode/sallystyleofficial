@@ -1,0 +1,7 @@
+# 秘密の値（Notion の合鍵など）。GitHub に絶対に載せない
+.dev.vars*
+.env*
+
+# 自動で作られるもの
+.wrangler/
+node_modules/
