@@ -1,8 +1,12 @@
 // 「販売中の作品」欄。サーバー（/api/for-sale）から一覧をもらって表示する。
+// 最初は6件だけ出し、「もっと見る」を押すたびに6件ずつ増やす。
 // 販売中の作品がないときや、読み込めなかったときは、欄を出さない。
 (function () {
   const section = document.querySelector('#for-sale');
   const list = section.querySelector('.sale-list');
+  const moreButton = section.querySelector('.sale-more');
+  const STEP = 6; // 1回に出す件数
+  let items = [];
   const menuLink = document.querySelector('.site-menu a[href="#for-sale"]');
 
   function add(parent, tag, className, text) {
@@ -43,6 +47,21 @@
     });
   }
 
+  // 次の6件を出す。全部出したらボタンを隠す
+  function showMore() {
+    const shown = list.children.length;
+    items.slice(shown, shown + STEP).forEach(addCard);
+    moreButton.hidden = list.children.length >= items.length;
+    return list.children[shown];
+  }
+
+  moreButton.addEventListener('click', function () {
+    const firstNew = showMore();
+    // キーボードや読み上げで使う人が、増えた作品から続けられるように
+    firstNew.tabIndex = -1;
+    firstNew.focus({ preventScroll: true });
+  });
+
   fetch('/api/for-sale')
     .then(function (res) {
       if (!res.ok) throw new Error('応答 ' + res.status);
@@ -50,7 +69,8 @@
     })
     .then(function (data) {
       if (data.items.length === 0) return;
-      data.items.forEach(addCard);
+      items = data.items;
+      showMore();
       section.hidden = false;
       menuLink.hidden = false;
     })

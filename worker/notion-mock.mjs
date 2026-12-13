@@ -13,8 +13,8 @@ function row(n, status, name, { photo, urls = [], price = null, note = "", order
   return {
     status,
     page: {
-      id: `00000000-0000-4000-8000-00000000000${n}`,
-      created_time: `2026-12-13T00:0${n}:00.000Z`,
+      id: `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
+      created_time: `2026-12-13T00:${String(n).padStart(2, "0")}:00.000Z`,
       last_edited_time: "2026-12-13T01:00:00.000Z",
       properties: {
         作品名: { title: text(name) },
@@ -41,6 +41,13 @@ const ROWS = [
   row(4, "販売中", "【見本】写真も価格もない作品", { order: 3, urls: ["https://minne.com/"] }),
   row(5, "売れた", "【見本】売れた作品（出てはいけない）", { photo: "moss3.webp", price: 1 }),
   row(6, "非公開", "【見本】非公開の作品（出てはいけない）", { photo: "moss3.webp", price: 1 }),
+  // 「もっと見る」の確認用。販売中は全部で14件になる
+  ...Array.from({ length: 10 }, (_, i) =>
+    row(i + 7, "販売中", `【見本】作品 ${i + 5}`, {
+      photo: `moss${(i % 4) + 2}.webp`, price: 3000 + i * 500, order: i + 4,
+      urls: ["https://www.creema.jp/", "https://minne.com/"].slice(i % 2),
+    }),
+  ),
 ];
 
 createServer(async (req, res) => {

@@ -132,7 +132,7 @@ header.shrink .site-catch {
 
 /* ---------- ヒーロー ---------- */
 .hero {
-  max-width: min(1100px, calc(100vw - 220px));
+  max-width: min(1100px, calc(100vw - 80px));
   margin: 0 auto;
   padding: 130px 0 90px;
   display: grid;
@@ -233,6 +233,9 @@ header.shrink .site-catch {
   text-decoration: none;
   font-weight: bold;
   font-size: 15px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
   transition: background 0.2s;
 }
 .button:hover {
@@ -241,12 +244,15 @@ header.shrink .site-catch {
 .section .button {
   margin-top: 30px;
 }
+.section .sale-more {
+  margin-top: 48px;
+}
 
 /* ---------- 作品スライダー ---------- */
 .slider-container {
   position: relative;
   width: 100%;
-  max-width: min(1100px, calc(100vw - 220px)); /* 右下のSNSバーと矢印ボタンが重ならないように */
+  max-width: min(1100px, calc(100vw - 80px));
   margin: 0 auto;
   padding: 10px 60px; /* 左右は矢印ボタンの場所 */
   box-sizing: border-box;
@@ -332,11 +338,11 @@ header.shrink .site-catch {
   list-style: none;
   margin: 0 auto;
   padding: 0;
-  max-width: min(960px, calc(100vw - 220px));
+  max-width: min(960px, calc(100vw - 80px));
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 40px 28px;
+  justify-content: center; /* 最後の行が半端な数のときは中央に寄せる */
+  gap: 48px 28px;
 }
 
 .sale-card {
@@ -403,7 +409,7 @@ header.shrink .site-catch {
   list-style: none;
   margin: 0 auto;
   padding: 0;
-  max-width: min(960px, calc(100vw - 220px));
+  max-width: min(960px, calc(100vw - 80px));
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
@@ -468,6 +474,28 @@ footer {
 footer p {
   margin: 0;
 }
+.footer-links {
+  list-style: none;
+  margin: 20px auto 24px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  color: var(--leaf-deep);
+  text-decoration: none;
+  font-weight: bold;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
 footer .footer-name {
   font-family: var(--en);
   font-weight: 600;
@@ -475,60 +503,8 @@ footer .footer-name {
   color: var(--leaf);
 }
 
-/* ---------- SNS・ショップのリンクバー ---------- */
-.sns-fixed {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 999;
-  background-color: #fff;
-  border: 1px solid var(--line);
-  padding: 8px;
-  border-radius: 999px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.sns-fixed a {
-  position: relative;
-  display: block;
-  margin: 4px 0;
-  color: var(--leaf-button);
-  font-size: 21px;
-  text-decoration: none;
-  padding: 4px 8px;
-}
-.sns-fixed a:hover {
-  color: var(--leaf-deep);
-}
-
-/* SNS名の吹き出し */
-.sns-fixed a .sns-label {
-  display: none;
-  position: absolute;
-  right: 120%;
-  top: 50%;
-  transform: translateY(-50%);
-  background: var(--leaf-deep);
-  color: #fff;
-  padding: 4px 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-  font-size: 13px;
-  pointer-events: none;
-}
-.sns-fixed a:hover .sns-label,
-.sns-fixed a:focus .sns-label {
-  display: block;
-}
-
 /* ---------- タブレット・スマホ ---------- */
 @media (max-width: 1023px) {
-  body {
-    padding-bottom: 64px; /* 下のSNSバーでフッターが隠れないように */
-  }
   .hero {
     max-width: none;
     padding: 120px 32px 70px;
@@ -542,20 +518,6 @@ footer .footer-name {
   }
   .sale-list {
     max-width: 720px;
-  }
-  /* SNSバーは画面下に横並びにする */
-  .sns-fixed {
-    right: 50%;
-    bottom: 10px;
-    transform: translateX(50%);
-    flex-direction: row;
-    padding: 3px 12px;
-  }
-  .sns-fixed a {
-    margin: 0 3px;
-  }
-  .sns-fixed a .sns-label {
-    display: none !important; /* タップ操作では吹き出しを出さない */
   }
 }
 
@@ -659,5 +621,26 @@ footer .footer-name {
   .shop-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+  .shop-list,
+  .sale-list {
+    max-width: none;
+  }
+  /* スマホは2列 */
+  .sale-list {
+    gap: 36px 12px;
+  }
+  .sale-card {
+    width: calc((100% - 12px) / 2);
+  }
+  .sale-name {
+    font-size: 0.9rem;
+  }
+  .sale-note {
+    font-size: 0.78rem;
+  }
+  .sale-link {
+    padding: 8px 4px;
+    font-size: 12px;
   }
 }
