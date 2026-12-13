@@ -1,0 +1,6 @@
+# 検索エンジンへの案内：サイト全体を見てOK。/api/ はデータ用なので見なくてよい
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://sallystyleofficial.uralab.workers.dev/sitemap.xml
