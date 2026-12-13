@@ -137,15 +137,22 @@ function plain(richText) {
   return (richText ?? []).map((t) => t.plain_text).join("").trim();
 }
 
-// 「1行に1つ」のURLを、お店の名前つきのリンクにする
+// 「1行に1つ」のURLを、お店の名前つきのリンクにする。
+// 同じお店のURLが複数あるときは、最初の1つだけを使う
 function toLinks(text) {
-  const urls = new Set(text.match(/https?:\/\/[^\s<>"]+/g) ?? []);
-  return [...urls].filter((url) => URL.canParse(url)).map((url) => ({ url, label: shopLabel(new URL(url).hostname) }));
+  const links = new Map();
+  for (const url of text.match(/https?:\/\/[^\s<>"]+/g) ?? []) {
+    if (!URL.canParse(url)) continue;
+    const host = new URL(url).hostname;
+    const shop = shopLabel(host);
+    const key = shop ?? host;
+    if (!links.has(key)) links.set(key, { url, label: shop ?? "出品ページを見る" });
+  }
+  return [...links.values()];
 }
 
 function shopLabel(host) {
-  const shop = SHOPS.find(([domains]) => domains.some((d) => host === d || host.endsWith(`.${d}`)));
-  return shop ? shop[1] : "出品ページを見る";
+  return SHOPS.find(([domains]) => domains.some((d) => host === d || host.endsWith(`.${d}`)))?.[1];
 }
 
 function json(body, status = 200, cacheControl = "no-store") {

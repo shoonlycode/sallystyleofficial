@@ -32,7 +32,7 @@ const ROWS = [
   row(1, "販売中", "【見本】並び順が空の作品", { photo: "moss5.webp", urls: ["https://example.com/item"] }),
   row(2, "販売中", "【見本】丸いガラスの苔テラリウム", {
     photo: "moss4.webp", price: 4500, note: "見本のひとことです。", order: 2,
-    urls: ["https://www.creema.jp/", "https://minne.com/", "https://jp.mercari.com/"],
+    urls: ["https://www.creema.jp/", "https://minne.com/", "https://jp.mercari.com/", "https://jp.mercari.com/item/2", "https://minne.com/items/2"],
   }),
   row(3, "販売中", "【見本】シダと苔の苔テラリウム", {
     photo: "moss2.webp", price: 12000, note: "ひとことは空でも大丈夫です。", order: 1,
