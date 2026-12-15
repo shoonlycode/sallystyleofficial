@@ -26,7 +26,7 @@
     observer.observe(el);
   }
 
-  document.querySelectorAll('.section h2, .section-lead, .slider-container, .shop-list li, .external-works').forEach(watch);
+  document.querySelectorAll('.section h2, .section-lead, .slider-container, .shop-list li, .external-works, .note-slider').forEach(watch);
 
   // 販売中の作品は、あとから（「もっと見る」でも）増えるので、増えたときに見張る
   new MutationObserver(function (changes) {

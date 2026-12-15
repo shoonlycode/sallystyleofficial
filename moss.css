@@ -64,13 +64,6 @@ header {
   transition: font-size 0.3s ease;
 }
 
-.site-catch {
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--ink-soft);
-  transition: font-size 0.3s ease;
-}
-
 /* スクロールしたら高さを指定せず、余白と文字を小さくして縮める（文字が切れないように） */
 header.shrink {
   padding: 8px 32px;
@@ -78,9 +71,6 @@ header.shrink {
 }
 header.shrink .site-name {
   font-size: 22px;
-}
-header.shrink .site-catch {
-  font-size: 11px;
 }
 
 .site-menu {
@@ -204,11 +194,6 @@ header.shrink .site-catch {
   line-height: 1.5;
 }
 
-.hero-lead {
-  margin: 8px 0 32px;
-  color: var(--ink-soft);
-}
-
 /* ---------- セクション共通 ---------- */
 .section {
   text-align: center;
@@ -328,9 +313,11 @@ header.shrink .site-catch {
   color: var(--ink-soft);
 }
 
-/* スライダー矢印ボタン（写真の左右の端に置く） */
+/* 矢印ボタン（作品の写真と、note の記事の左右の端に置く） */
 .slider-container .prev,
-.slider-container .next {
+.slider-container .next,
+.note-slider .prev,
+.note-slider .next {
   position: absolute;
   top: 140px; /* 写真（260px）の上下中央 */
   transform: translateY(-50%);
@@ -351,14 +338,18 @@ header.shrink .site-catch {
   z-index: 10;
 }
 .slider-container .prev:hover,
-.slider-container .next:hover {
+.slider-container .next:hover,
+.note-slider .prev:hover,
+.note-slider .next:hover {
   background: var(--leaf-deep);
   color: #fff;
 }
-.slider-container .prev {
+.slider-container .prev,
+.note-slider .prev {
   left: 4px;
 }
-.slider-container .next {
+.slider-container .next,
+.note-slider .next {
   right: 4px;
 }
 
@@ -476,7 +467,7 @@ header.shrink .site-catch {
   color: var(--leaf);
 }
 
-/* ---------- Instagram・note の埋め込み ---------- */
+/* ---------- Instagram の埋め込み ---------- */
 .external-works {
   display: flex;
   justify-content: center;
@@ -497,6 +488,48 @@ header.shrink .site-catch {
   border-radius: 16px;
   box-sizing: border-box;
   display: block;
+}
+
+/* ---------- note の記事（横にスライド） ---------- */
+.note-slider {
+  position: relative;
+  max-width: 1132px;
+  margin: 0 auto;
+  padding: 0 60px; /* 左右は矢印ボタンの場所 */
+  box-sizing: border-box;
+}
+
+.note-viewport {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory; /* 記事の途中で止まらないように */
+  scrollbar-width: none;
+}
+
+/* PCは2件ずつ見せる（スマホ・タブレットは下のほうで1件にする） */
+.note-slide {
+  flex: 0 0 calc((100% - 24px) / 2);
+  scroll-snap-align: start;
+}
+.note-embed {
+  display: block;
+  width: 100%;
+  max-width: 494px;
+  margin: 0 auto;
+  border: 0;
+}
+
+.note-slider .prev,
+.note-slider .next {
+  top: 50%;
+}
+/* 端まで来たら、その向きのボタンは押せない */
+.note-slider button:disabled {
+  opacity: 0.3;
+  pointer-events: none;
 }
 
 /* ---------- フッター ---------- */
@@ -555,6 +588,9 @@ footer .footer-name {
 }
 
 @media (max-width: 860px) {
+  .note-slide {
+    flex-basis: 100%;
+  }
   header,
   header.shrink {
     padding-left: 18px;
@@ -604,14 +640,8 @@ footer .footer-name {
   .site-name {
     font-size: 24px;
   }
-  .site-catch {
-    font-size: 11px;
-  }
   header.shrink .site-name {
     font-size: 20px;
-  }
-  header.shrink .site-catch {
-    font-size: 10px;
   }
   .hero {
     min-height: min(680px, 100svh);
@@ -629,10 +659,6 @@ footer .footer-name {
   .hero h1 {
     font-size: 1.3rem;
   }
-  .hero-lead {
-    font-size: 0.88rem;
-    margin-bottom: 24px;
-  }
   .section {
     padding: 68px 16px;
   }
@@ -640,15 +666,22 @@ footer .footer-name {
     padding: 10px 44px;
   }
   .slider-container .prev,
-  .slider-container .next {
+  .slider-container .next,
+  .note-slider .prev,
+  .note-slider .next {
     width: 38px;
     height: 38px;
     font-size: 1.4rem;
   }
-  .slider-container .prev {
+  .note-slider {
+    padding: 0 44px;
+  }
+  .slider-container .prev,
+  .note-slider .prev {
     left: 0;
   }
-  .slider-container .next {
+  .slider-container .next,
+  .note-slider .next {
     right: 0;
   }
   .shop-list {
