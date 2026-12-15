@@ -9,11 +9,14 @@
 - `index.html`：トップページ（作品紹介）
 - `moss.css`：サイトのデザイン
 - `header-shrink.js`：スクロールに合わせてヘッダーを小さくするスクリプト
+- `hero-slideshow.js`：トップの背景写真をゆっくり入れ替えるスクリプト
+- `reveal.js`：スクロールして画面に入った見出しや写真を、ふわっと表示するスクリプト
+- `images/hero/`：トップの背景写真（`-sp` がつくものはスマホ用。位置情報などは消してある）
 - `for-sale.js`：「販売中の作品」欄を表示するスクリプト
 - `worker/index.js`：Notion のデータベース「販売中の作品」を読んでページに渡す、サーバー側の処理
 - `worker/notion-mock.mjs`：パソコンで確認するときだけ使う見本データ（公開されない）
 - `wrangler.jsonc`：Cloudflare Workers の設定
-- `top.png`、`moss2.webp` 〜 `moss5.webp`：サイトで使う画像
+- `top.png`、`moss2.webp` 〜 `moss5.webp`：以前のトップなどで使った画像
 
 ## 今後の予定
 
