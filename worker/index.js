@@ -114,7 +114,22 @@ async function loadItems(env) {
   return pages
     .map(toItem)
     .filter((item) => item.name)
-    .sort((a, b) => a.order - b.order || a.created.localeCompare(b.created));
+    .sort(compareItems);
+}
+
+// 値段の高い順に並べる（値段が空の作品は最後）。
+// Notion の「並び順」に数字を入れた作品は、値段に関係なく、その順で先頭に出す
+function compareItems(a, b) {
+  return (
+    compareNumbers(a.order, b.order) ||
+    compareNumbers(b.price ?? -1, a.price ?? -1) ||
+    a.created.localeCompare(b.created)
+  );
+}
+
+// Infinity 同士の引き算は NaN になるので、大小で比べる
+function compareNumbers(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
 }
 
 function toItem(page) {
