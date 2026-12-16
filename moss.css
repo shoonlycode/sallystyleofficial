@@ -336,6 +336,8 @@ header.shrink .site-name {
   padding: 0 0 4px;
   transition: background 0.2s, color 0.2s;
   z-index: 10;
+  /* スマホでボタンを素早く連打しても、ダブルタップ拡大にならないようにする（ピンチでの拡大はそのまま使える） */
+  touch-action: manipulation;
 }
 .slider-container .prev:hover,
 .slider-container .next:hover,
