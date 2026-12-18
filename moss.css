@@ -51,8 +51,26 @@ header {
 
 .header-left {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
   text-decoration: none;
+}
+
+/* ロゴの双葉マーク（文字の大きさに合わせて縮む） */
+.logo-mark {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  margin-bottom: 0.12em; /* 文字の並びに目で見て合わせる */
+}
+
+.header-left .logo-mark {
+  font-size: 28px;
+  transition: font-size 0.3s ease;
+}
+
+header.shrink .header-left .logo-mark {
+  font-size: 22px;
 }
 
 .site-name {
@@ -567,6 +585,9 @@ footer p {
 }
 
 footer .footer-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
   font-family: var(--en);
   font-weight: 600;
   font-size: 24px;
@@ -643,6 +664,12 @@ footer .footer-name {
     font-size: 24px;
   }
   header.shrink .site-name {
+    font-size: 20px;
+  }
+  .header-left .logo-mark {
+    font-size: 24px;
+  }
+  header.shrink .header-left .logo-mark {
     font-size: 20px;
   }
   .hero {
