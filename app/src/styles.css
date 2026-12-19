@@ -82,11 +82,14 @@ button { font: inherit; color: inherit; }
 
 /* ---------- トップ ---------- */
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; display: flex; align-items: flex-end; }
-.hero-slides { position: absolute; inset: 0; background: var(--moss); }
-.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
-.hero-slide.show { opacity: 1; }
+.hero-slides { position: absolute; inset: 0; z-index: 0; background: var(--moss); }
+/* 新しい写真(show)を上に重ねてふわっと出し、前の写真(leaving)はズームしたまま下に残す。
+   ズームを止めないので、入れ替わりのときに写真が「カクッ」と戻らない */
+.hero-slide { position: absolute; inset: 0; opacity: 0; z-index: 0; }
+.hero-slide.show { opacity: 1; z-index: 2; transition: opacity 1.8s ease; }
+.hero-slide.leaving { opacity: 1; z-index: 1; }
 .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
-.hero-slide.show img { animation: hero-zoom 9s ease-out forwards; }
+.hero-slide.show img, .hero-slide.leaving img { animation: hero-zoom 9s ease-out forwards; }
 @keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 26, 14, 0.35) 0%, rgba(20, 26, 14, 0) 30%, rgba(20, 26, 14, 0) 45%, rgba(20, 26, 14, 0.62) 100%); }
 .hero-inner { position: relative; z-index: 2; width: 100%; padding: 0 var(--pad) clamp(72px, 12vh, 120px); }
@@ -97,7 +100,7 @@ button { font: inherit; color: inherit; }
 .hero-scroll::after { content: ''; width: 1px; height: 64px; background: linear-gradient(currentColor 50%, transparent 50%) 0 0 / 1px 200%; animation: scroll-line 2.2s linear infinite; }
 @keyframes scroll-line { to { background-position: 0 -200%; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide.show img, .hero-scroll::after { animation: none; }
+  .hero-slide.show img, .hero-slide.leaving img, .hero-scroll::after { animation: none; }
 }
 
 /* ---------- セクション共通 ---------- */
@@ -119,14 +122,17 @@ button { font: inherit; color: inherit; }
 .work { padding: 0; border: 0; background: var(--paper-2); cursor: zoom-in; overflow: hidden; aspect-ratio: 1; border-radius: 4px; }
 .work img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s; }
 .work:hover img { transform: scale(1.06); }
-/* 3枚に1枚を大きくして、並びにリズムをつける（12枚でちょうど埋まる） */
-.works-grid .work:nth-child(3n + 1) { grid-column: span 2; grid-row: span 2; }
+/* 何枚かを大きくして、並びにリズムをつける（どれを大きくするかは Works.jsx で決める） */
+.works-grid .work-big { grid-column: span 2; grid-row: span 2; }
+.works-more { margin-top: 32px; }
+.works-more p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+/* 丸いボタン型のリンク（作品紹介のお店ボタン、販売中の作品の「〜で見る」） */
+.pill-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill-links a { font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; transition: background 0.3s, border-color 0.3s, color 0.3s; }
+.pill-links a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 @media (max-width: 760px) {
   .works-grid { grid-template-columns: repeat(2, 1fr); }
 }
-.text-link { display: inline-flex; gap: 10px; margin-top: 32px; font-size: 15px; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
-.text-link span { transition: transform 0.3s; }
-.text-link:hover span { transform: translateX(4px); }
 
 .lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(18, 22, 13, 0.92); padding: 56px 16px; }
 .lightbox img { max-width: min(92vw, 900px); max-height: 82vh; object-fit: contain; border-radius: 4px; }
@@ -139,18 +145,43 @@ button { font: inherit; color: inherit; }
 /* ---------- 販売中の作品 ---------- */
 .sale-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
 .sale-card { display: flex; flex-direction: column; outline: none; }
-.sale-photo { aspect-ratio: 4 / 5; background: var(--paper-2); overflow: hidden; border-radius: 4px; }
-.sale-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-.sale-card:hover .sale-photo img { transform: scale(1.04); }
+.sale-photo { position: relative; aspect-ratio: 1; background: var(--paper-2); overflow: hidden; border-radius: 4px; }
+/* 写真を横に並べ、スワイプで1枚ずつ止まるようにする */
+.sale-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.sale-track::-webkit-scrollbar { display: none; }
+.sale-slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; overflow: hidden; }
+.sale-slide img { position: relative; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.sale-slide img.whole { object-fit: contain; }
+.sale-slide img.sale-backdrop { position: absolute; inset: 0; filter: blur(18px) brightness(0.9); transform: scale(1.2); }
+.sale-card:hover .sale-slide img:not(.sale-backdrop) { transform: scale(1.04); }
+.sale-prev, .sale-next { position: absolute; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(251, 250, 245, 0.88); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); touch-action: manipulation; transition: opacity 0.3s, background 0.3s; }
+.sale-prev { left: 10px; }
+.sale-next { right: 10px; }
+.sale-prev:hover, .sale-next:hover { background: #fff; }
+.sale-dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.sale-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 3px rgba(0, 0, 0, 0.3); transition: background 0.3s, transform 0.3s; }
+.sale-dots span.on { background: #fff; transform: scale(1.3); }
+.sale-count { position: absolute; top: 10px; right: 10px; font-family: var(--en); font-size: 11px; letter-spacing: 0.1em; color: #fff; background: rgba(20, 26, 14, 0.5); padding: 3px 9px; border-radius: 999px; }
+/* パソコンでは、写真にマウスをのせたときだけ矢印を出す（スマホはいつも出す） */
+@media (hover: hover) {
+  .sale-prev, .sale-next { opacity: 0; }
+  .sale-photo:hover .sale-prev, .sale-photo:hover .sale-next, .sale-prev:focus-visible, .sale-next:focus-visible { opacity: 1; }
+}
 .sale-body { padding-top: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .sale-name { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.6; }
 .sale-price { margin: 0; font-family: var(--en); font-size: 20px; letter-spacing: 0.04em; }
 .sale-price span { font-family: var(--ja); font-size: 13px; margin-left: 2px; }
 .sale-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
-.sale-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
-.sale-links a { font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; transition: background 0.3s, border-color 0.3s; }
-.sale-links a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.sale-links { padding-top: 6px; } /* 名前・値段のすぐ下に詰める（下にそろえない） */
 @media (max-width: 900px) { .sale-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .sale-prev, .sale-next { width: 30px; height: 30px; font-size: 18px; }
+  .sale-prev { left: 6px; }
+  .sale-next { right: 6px; }
+  .sale-dots { display: none; } /* スマホは右上の「1 / 3」だけにして、写真を見やすく */
+  .works-more .pill-links { display: grid; grid-template-columns: 1fr 1fr; }
+  .works-more .pill-links a { text-align: center; }
+}
 .button-outline { display: block; margin: 40px auto 0; background: none; border: 1px solid var(--ink); border-radius: 999px; padding: 12px 36px; font-size: 14px; cursor: pointer; transition: background 0.3s, color 0.3s; }
 .button-outline:hover { background: var(--ink); color: var(--paper); }
 
@@ -170,17 +201,21 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- Instagram と note ---------- */
-.journal-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.journal-stack { display: flex; flex-direction: column; gap: clamp(40px, 6vw, 72px); }
 .journal-label { margin: 0 0 16px; font-family: var(--en); font-weight: 400; font-size: 14px; letter-spacing: 0.2em; color: var(--muted); }
-.insta-frame { width: 100%; height: 560px; border: 0; border-radius: 6px; background: #fff; }
+/* Instagram の埋め込みは中身の幅が決まっているので、横いっぱいにして高さを画面に合わせる（前のサイトと同じ大きさ） */
+.journal-insta { max-width: 900px; }
+.insta-frame { display: block; width: 100%; height: 70vw; min-height: 420px; max-height: 760px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 .journal-head { display: flex; align-items: center; justify-content: space-between; }
 .row-buttons { display: flex; gap: 8px; margin-bottom: 16px; }
 .row-buttons button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); font-size: 20px; line-height: 1; cursor: pointer; touch-action: manipulation; transition: background 0.3s; }
 .row-buttons button:hover { background: var(--paper-2); }
-.note-row { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
-.note-card { flex: 0 0 min(320px, 82vw); scroll-snap-align: start; }
-.note-embed { width: 100%; border: 0; display: block; }
-@media (max-width: 860px) { .journal-grid { grid-template-columns: minmax(0, 1fr); } .insta-frame { height: 480px; } }
+.note-row { display: flex; gap: 24px; align-items: center; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.note-row::-webkit-scrollbar { display: none; }
+/* note の記事はパソコンで2件ずつ、スマホでは1件ずつ。カードは note が決めた最大幅(494px)まで */
+.note-card { flex: 0 0 calc((100% - 24px) / 2); scroll-snap-align: start; }
+.note-embed { display: block; width: 100%; max-width: 494px; margin: 0 auto; border: 0; }
+@media (max-width: 860px) { .note-card { flex-basis: 100%; } }
 
 /* ---------- フッター ---------- */
 .site-footer { margin-top: clamp(100px, 14vw, 180px); background: var(--moss); color: #eef0e4; padding: clamp(56px, 8vw, 96px) var(--pad) 28px; overflow: hidden; }

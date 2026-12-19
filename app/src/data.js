@@ -1,10 +1,10 @@
 // サイトに出す文字・リンクの一覧。文やURLを変えたいときは、ここを直す。
 
 export const SHOPS = [
-  { name: 'Creema', note: 'ハンドメイドマーケット', url: 'https://www.creema.jp/c/2020_surrey/item/display' },
-  { name: 'minne', note: 'ハンドメイドマーケット', url: 'https://minne.com/@cokemomo-sar' },
-  { name: 'メルカリ', note: 'フリマアプリ', url: 'https://jp.mercari.com/user/profile/731635598' },
-  { name: 'Yahoo!オークション', note: 'オークション', url: 'https://auctions.yahoo.co.jp/seller/sary15214' },
+  { name: 'Creema', short: 'Creema', note: 'ハンドメイドマーケット', url: 'https://www.creema.jp/c/2020_surrey/item/display' },
+  { name: 'minne', short: 'minne', note: 'ハンドメイドマーケット', url: 'https://minne.com/@cokemomo-sar' },
+  { name: 'メルカリ', short: 'メルカリ', note: 'フリマアプリ', url: 'https://jp.mercari.com/user/profile/731635598' },
+  { name: 'Yahoo!オークション', short: 'ヤフオク', note: 'オークション', url: 'https://auctions.yahoo.co.jp/seller/sary15214' },
 ];
 
 export const SNS = [
@@ -15,8 +15,9 @@ export const SNS = [
 export const CONTACT_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLScXiDmvAN_jeruMJ8ADhWWJoQZUQ1d1gdcaJCghAEYYQc-jew/viewform?usp=dialog';
 
-// 作品紹介の写真（public/images/works/ にある12枚）
-export const WORKS = Array.from({ length: 12 }, (_, i) => `/images/works/work-${String(i + 1).padStart(2, '0')}.webp`);
+// 作品紹介の写真（public/images/works/ にあるもの）。
+// 文字が入った写真（01・04・05）は、見た目をすっきりさせるため出さない
+export const WORKS = [2, 3, 6, 7, 8, 9, 10, 11, 12].map(n => `/images/works/work-${String(n).padStart(2, '0')}.webp`);
 
 // トップの背景写真（public/images/hero/ にある8枚。-sp はスマホ用）
 export const HERO_COUNT = 8;

@@ -26,7 +26,7 @@ export default function Journal() {
   return (
     <section className="section journal" id="journal">
       <SectionTitle no="05" en="Journal" ja="Instagram と note" />
-      <div className="journal-grid">
+      <div className="journal-stack">
         <div className="journal-insta">
           <h3 className="journal-label">Instagram</h3>
           <iframe src="https://www.instagram.com/sally._style/embed" title="Instagram" className="insta-frame" loading="lazy" />
