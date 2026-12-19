@@ -11,6 +11,15 @@
     // /api/ で始まるURLだけ worker/index.js が答える
     "run_worker_first": ["/api/*"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
   // Notion の合鍵（NOTION_TOKEN）はここに書かない。Cloudflare のシークレットに入れる
+
+  // 本番のほかに、2つの確認用の環境がある（どちらも本人と母だけが見られる）
+  //   staging … 本番に出す前の最終チェック用。staging ブランチに push すると公開される
+  //   st      … 作りかけのデザインをスマホなどで見る用。st ブランチに push すると公開される
+  // 本番（main ブランチ）は上の設定のまま。下の設定は「npx wrangler deploy --env 名前」のときだけ使われる
+  "env": {
+    "staging": { "name": "sallystyleofficial-staging" },
+    "st": { "name": "sallystyleofficial-st" }
+  }
 }
