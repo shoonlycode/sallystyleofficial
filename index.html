@@ -302,5 +302,15 @@
   </script>
   <!-- ヘッダー縮小JS（外部化推奨） -->
   <script src="header-shrink.js"></script>
+  <!-- 訪問者の計測（Cloudflare Web Analytics。クッキーは使わない）。本番のURLで開いたときだけ動かし、ST・ステージングでの確認は数えない -->
+  <script>
+    if (location.hostname === "sallystyleofficial.uralab.workers.dev") {
+      var cfBeacon = document.createElement("script");
+      cfBeacon.defer = true;
+      cfBeacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      cfBeacon.setAttribute("data-cf-beacon", '{"token": "2ac3af5176944e1f8f3c4b3846c88de7"}');
+      document.body.appendChild(cfBeacon);
+    }
+  </script>
 </body>
 </html>
