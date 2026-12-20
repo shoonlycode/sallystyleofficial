@@ -4,9 +4,11 @@
   "name": "sallystyleofficial",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // 公開する前に React のサイトを組み立てる（app/ → dist/）
+  "build": { "command": "npm ci && npm run build" },
   "assets": {
-    // このフォルダのファイルをそのまま配信する（配信しないものは .assetsignore に書く）
-    "directory": ".",
+    // 組み立てたサイト（dist/）を配信する
+    "directory": "./dist",
     "binding": "ASSETS",
     // /api/ で始まるURLだけ worker/index.js が答える
     "run_worker_first": ["/api/*"]
