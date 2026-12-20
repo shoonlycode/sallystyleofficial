@@ -4,7 +4,7 @@ export const SHOPS = [
   { name: 'Creema', short: 'Creema', note: 'ハンドメイドマーケット', url: 'https://www.creema.jp/c/2020_surrey/item/display' },
   { name: 'minne', short: 'minne', note: 'ハンドメイドマーケット', url: 'https://minne.com/@cokemomo-sar' },
   { name: 'メルカリ', short: 'メルカリ', note: 'フリマアプリ', url: 'https://jp.mercari.com/user/profile/731635598' },
-  { name: 'Yahoo!オークション', short: 'ヤフオク', note: 'オークション', url: 'https://auctions.yahoo.co.jp/seller/sary15214' },
+  { name: 'ラクマ', short: 'ラクマ', note: 'フリマアプリ', url: 'https://fril.jp/shop/sally_style' },
 ];
 
 export const SNS = [
