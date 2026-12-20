@@ -4,6 +4,17 @@
 
 公開URL：https://sallystyleofficial.uralab.workers.dev/ (旧URL sallystyle.pages.dev は pages-redirect/ で新URLへ転送)
 
+## 3つの環境
+
+| 環境 | ブランチ | URL | 見られる人 |
+|---|---|---|---|
+| 本番 | `main` | https://sallystyleofficial.uralab.workers.dev/ | だれでも |
+| ステージング（本番とほぼ同じ。公開前の最終チェック） | `staging` | https://sallystyleofficial-staging.uralab.workers.dev/ | 本人と母だけ |
+| ST（作りかけのデザインをリモートで見る） | `st` | https://sallystyleofficial-st.uralab.workers.dev/ | 本人と母だけ |
+
+それぞれのブランチに push すると、Cloudflare が自動で公開する。進め方は「st で作る → staging で確認 → main（本番）へ」。
+ステージングと ST には Cloudflare Access（門番）がついていて、決めたメールアドレスの人だけが見られる。
+
 ## ファイル構成
 
 - `index.html`：トップページ（作品紹介）

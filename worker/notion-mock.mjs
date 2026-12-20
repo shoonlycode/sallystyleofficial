@@ -8,8 +8,8 @@ import { readFile } from "node:fs/promises";
 const ORIGIN = "http://127.0.0.1:8788";
 const text = (s) => (s ? [{ plain_text: s }] : []);
 
-function row(n, status, name, { photo, urls = [], price = null, note = "", order = null }) {
-  const files = photo ? [{ name: photo, type: "file", file: { url: `${ORIGIN}/${photo}` } }] : [];
+function row(n, status, name, { photo, photos = photo ? [photo] : [], urls = [], price = null, note = "", order = null, back = false }) {
+  const files = photos.map((f) => ({ name: f, type: "file", file: { url: `${ORIGIN}/${f}` } }));
   return {
     status,
     page: {
@@ -23,6 +23,7 @@ function row(n, status, name, { photo, urls = [], price = null, note = "", order
         価格: { number: price },
         ひとこと: { rich_text: text(note) },
         並び順: { number: order },
+        後ろに表示: { checkbox: back },
       },
     },
   };
@@ -30,15 +31,16 @@ function row(n, status, name, { photo, urls = [], price = null, note = "", order
 
 const ROWS = [
   row(1, "販売中", "【見本】並び順が空の作品", { photo: "moss5.webp", urls: ["https://example.com/item"] }),
-  row(2, "販売中", "【見本】丸いガラスの苔テラリウム", {
-    photo: "moss4.webp", price: 4500, note: "見本のひとことです。", order: 2,
+  row(2, "販売中", "【見本】丸いガラスの苔テラリウム（上下に黒い帯のある写真）", {
+    photos: process.env.MOCK_PHOTO_DIR ? ["extra/bars.jpg", "moss4.webp"] : ["moss4.webp"], price: 4500, note: "見本のひとことです。", order: 2,
     urls: ["https://www.creema.jp/", "https://minne.com/", "https://jp.mercari.com/", "https://jp.mercari.com/item/2", "https://minne.com/items/2"],
   }),
-  row(3, "販売中", "【見本】シダと苔の苔テラリウム", {
-    photo: "moss2.webp", price: 12000, note: "ひとことは空でも大丈夫です。", order: 1,
+  row(3, "販売中", "【見本】シダと苔の苔テラリウム（写真3枚）", {
+    photos: ["moss2.webp", "moss3.webp", "moss4.webp"], price: 12000, note: "ひとことは空でも大丈夫です。", order: 1,
     urls: ["https://auctions.yahoo.co.jp/", "https://item.fril.jp/"],
   }),
   row(4, "販売中", "【見本】写真も価格もない作品", { order: 3, urls: ["https://minne.com/"] }),
+  row(17, "販売中", "【見本】「後ろに表示」にチェックした作品（いちばん最後に出る）", { photo: "moss5.webp", price: 99999, order: 0, back: true }),
   row(5, "売れた", "【見本】売れた作品（出てはいけない）", { photo: "moss3.webp", price: 1 }),
   row(6, "非公開", "【見本】非公開の作品（出てはいけない）", { photo: "moss3.webp", price: 1 }),
   // 「もっと見る」の確認用。販売中は全部で14件になる
@@ -55,6 +57,12 @@ createServer(async (req, res) => {
   if (/^\/moss\d\.webp$/.test(url.pathname)) {
     res.writeHead(200, { "Content-Type": "image/webp" });
     return res.end(await readFile(new URL(`..${url.pathname}`, import.meta.url)));
+  }
+  // 手元で用意した写真（黒い帯のある写真など）を試すときは、MOCK_PHOTO_DIR にフォルダを指定する
+  const extra = url.pathname.match(/^\/extra\/([\w-]+\.jpg)$/);
+  if (extra && process.env.MOCK_PHOTO_DIR) {
+    res.writeHead(200, { "Content-Type": "image/jpeg" });
+    return res.end(await readFile(`${process.env.MOCK_PHOTO_DIR}/${extra[1]}`));
   }
   if (req.method !== "POST" || !url.pathname.endsWith("/query")) return res.writeHead(404).end();
   let body = "";

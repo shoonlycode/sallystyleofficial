@@ -1,6 +1,6 @@
 // サイトのサーバー側の処理。Notion の「販売中の作品」を読んで、ページに渡す。
 //   GET /api/for-sale             … 販売中の作品の一覧（JSON）
-//   GET /api/for-sale/photo/<ID>  … その作品の写真
+//   GET /api/for-sale/photo/<ID>/<番号>  … その作品の写真（番号は 0 から。省くと1枚目）
 // Notion の合鍵はここ（サーバー側）だけで使い、ページを見ている人には渡さない。
 
 // Notion のデータベース「販売中の作品」の ID（合鍵がなければ読めないので、秘密ではない）
@@ -8,7 +8,9 @@ const DATA_SOURCE_ID = "435651d5-035c-8131-9438-000bf2036b44";
 const NOTION_VERSION = "2026-12-01";
 // Notion を読む間隔。写真のURLは1時間で切れるので、それより短くしておく
 const CACHE_MS = 5 * 60 * 1000;
-const PROPERTIES = ["作品名", "写真", "URL", "価格", "ひとこと", "並び順"];
+const PROPERTIES = ["作品名", "写真", "URL", "価格", "ひとこと", "並び順", "後ろに表示"];
+// 1つの作品で出す写真の最大枚数
+const MAX_PHOTOS = 10;
 
 const SHOPS = [
   [["creema.jp"], "Creemaで見る"],
@@ -29,8 +31,8 @@ export default {
     }
     try {
       if (pathname === "/api/for-sale") return await listResponse(env);
-      const photo = pathname.match(/^\/api\/for-sale\/photo\/([0-9a-f-]{32,36})$/);
-      if (photo) return await photoResponse(photo[1], env);
+      const photo = pathname.match(/^\/api\/for-sale\/photo\/([0-9a-f-]{32,36})(?:\/(\d{1,2}))?$/);
+      if (photo) return await photoResponse(photo[1], Number(photo[2] ?? 0), env);
     } catch (error) {
       console.error("販売中の作品を読み込めませんでした:", error.message);
       return json({ error: "unavailable" }, 502);
@@ -41,26 +43,26 @@ export default {
 
 async function listResponse(env) {
   const items = await getItems(env);
-  const body = items.map(({ id, name, price, note, links, photoUrl, version }) => ({
-    name,
-    price,
-    note,
-    links,
-    photo: photoUrl ? `/api/for-sale/photo/${id}?v=${version}` : null,
-  }));
+  const body = items.map(({ id, name, price, note, links, photoUrls, version }) => {
+    const photos = photoUrls.map((_, n) => `/api/for-sale/photo/${id}/${n}?v=${version}`);
+    return { name, price, note, links, photos, photo: photos[0] ?? null };
+  });
   return json({ items: body }, 200, "public, max-age=60");
 }
 
 // 販売中の作品の写真だけを返す（売れた・非公開の写真は出さない）
-async function photoResponse(id, env) {
+async function photoResponse(id, n, env) {
   const item = (await getItems(env)).find((it) => it.id === id);
-  if (!item || !item.photoUrl) return json({ error: "not_found" }, 404);
-  const res = await fetch(item.photoUrl);
+  const photoUrl = item?.photoUrls[n];
+  if (!photoUrl) return json({ error: "not_found" }, 404);
+  const res = await fetch(photoUrl);
   const type = res.headers.get("Content-Type") || "";
   if (!res.ok || !/^image\/(jpeg|png|webp|gif|avif|heic|heif)\b/i.test(type)) {
     throw new Error(`写真を読み込めません（${res.status} ${type}）`);
   }
-  return new Response(res.body, {
+  // JPEG に撮った場所（位置情報）が残っていたら、消してから渡す
+  const body = /^image\/jpeg\b/i.test(type) ? removeGps(new Uint8Array(await res.arrayBuffer())) : res.body;
+  return new Response(body, {
     headers: {
       "Content-Type": type,
       "Cache-Control": "public, max-age=86400",
@@ -118,9 +120,11 @@ async function loadItems(env) {
 }
 
 // 値段の高い順に並べる（値段が空の作品は最後）。
-// Notion の「並び順」に数字を入れた作品は、値段に関係なく、その順で先頭に出す
+// Notion の「並び順」に数字を入れた作品は、値段に関係なく、その順で先頭に出す。
+// 「後ろに表示」にチェックした作品（文字入りの写真しかない作品など）は、いちばん後ろにまとめる
 function compareItems(a, b) {
   return (
+    compareNumbers(Number(a.back), Number(b.back)) ||
     compareNumbers(a.order, b.order) ||
     compareNumbers(b.price ?? -1, a.price ?? -1) ||
     a.created.localeCompare(b.created)
@@ -134,16 +138,20 @@ function compareNumbers(a, b) {
 
 function toItem(page) {
   const p = page.properties;
-  const file = p["写真"]?.files?.[0];
+  const photoUrls = (p["写真"]?.files ?? [])
+    .map((f) => f.file?.url ?? f.external?.url)
+    .filter(Boolean)
+    .slice(0, MAX_PHOTOS);
   return {
     id: page.id,
     name: plain(p["作品名"]?.title),
     price: p["価格"]?.number ?? null,
     note: plain(p["ひとこと"]?.rich_text),
     links: toLinks(plain(p["URL"]?.rich_text)),
-    photoUrl: file?.file?.url ?? file?.external?.url ?? null,
+    photoUrls,
     version: Date.parse(page.last_edited_time) || 0, // 写真を変えたら新しい写真が出るように
     order: p["並び順"]?.number ?? Infinity, // 空なら後ろへ
+    back: p["後ろに表示"]?.checkbox === true,
     created: page.created_time,
   };
 }
@@ -168,6 +176,58 @@ function toLinks(text) {
 
 function shopLabel(host) {
   return SHOPS.find(([domains]) => domains.some((d) => host === d || host.endsWith(`.${d}`)))?.[1];
+}
+
+// JPEG の Exif から位置情報（GPS）の部分を 0 で塗りつぶす。向きなど、ほかの情報はそのまま。
+// 形が読めないときは、何もしないで返す
+function removeGps(bytes) {
+  try {
+    if (bytes[0] !== 0xff || bytes[1] !== 0xd8) return bytes;
+    let pos = 2;
+    while (pos + 4 <= bytes.length && bytes[pos] === 0xff) {
+      const marker = bytes[pos + 1];
+      const size = (bytes[pos + 2] << 8) | bytes[pos + 3];
+      if (marker === 0xda || marker === 0xd9) break; // ここから先は写真の中身
+      const start = pos + 4;
+      const isExif =
+        marker === 0xe1 &&
+        String.fromCharCode(...bytes.subarray(start, start + 4)) === "Exif" &&
+        bytes[start + 4] === 0 && bytes[start + 5] === 0;
+      if (isExif) clearGpsIfd(bytes, start + 6, start + size - 2);
+      pos = start + size - 2;
+    }
+  } catch (error) {
+    console.error("位置情報を消せませんでした:", error.message);
+  }
+  return bytes;
+}
+
+const TYPE_SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+
+function clearGpsIfd(bytes, tiff, end) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset);
+  const little = bytes[tiff] === 0x49; // "II" なら little endian
+  const u16 = (o) => view.getUint16(tiff + o, little);
+  const u32 = (o) => view.getUint32(tiff + o, little);
+  const inside = (o, len) => o >= 0 && tiff + o + len <= end;
+  const ifd0 = u32(4);
+  if (!inside(ifd0, 2)) return;
+  const count0 = u16(ifd0);
+  for (let i = 0; i < count0; i += 1) {
+    const entry = ifd0 + 2 + i * 12;
+    if (!inside(entry, 12) || u16(entry) !== 0x8825) continue; // 0x8825 = GPS の場所
+    const gps = u32(entry + 8);
+    if (!inside(gps, 2)) return;
+    const count = u16(gps);
+    for (let j = 0; j < count; j += 1) {
+      const e = gps + 2 + j * 12;
+      if (!inside(e, 12)) break;
+      const len = (TYPE_SIZE[u16(e + 2)] ?? 1) * u32(e + 4);
+      if (len > 4 && inside(u32(e + 8), len)) bytes.fill(0, tiff + u32(e + 8), tiff + u32(e + 8) + len);
+      bytes.fill(0, tiff + e + 2, tiff + e + 12); // 型・数・値を消す（番号だけ残る）
+    }
+    return;
+  }
 }
 
 function json(body, status = 200, cacheControl = "no-store") {
