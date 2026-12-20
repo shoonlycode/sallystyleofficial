@@ -59,11 +59,19 @@ function Photo({ src, alt, onRatio }) {
   );
 }
 
-// 1つの作品の写真たち。横にスワイプ、または左右のボタン（パソコンだけ）で切り替える。
+// 1つの作品の写真たち。指でスワイプ、または左右のボタン（パソコンだけ）で切り替える。
+// スワイプはブラウザまかせにせず自分で動かすので、速さや写真の形に関係なく、1回で必ず1枚だけ進む。
 // 枠の高さは、いま見ている写真の形に合わせて変わる
+const SWIPE_DISTANCE = 40; // これだけ横に動かしたら、次の写真へ
+const SWIPE_SPEED = 0.3; // 短くても、これより速く（px/ミリ秒）はらったら、次の写真へ
+
 export default function SalePhotos({ photos, name }) {
-  const trackRef = useRef(null);
+  const frameRef = useRef(null);
+  const drag = useRef(null); // 指を置いている間の情報
+  const wheel = useRef({ sum: 0, locked: false, timer: 0 });
   const [index, setIndex] = useState(0);
+  const [offset, setOffset] = useState(0); // 指についてくる分のずれ（px）
+  const [dragging, setDragging] = useState(false);
   const [touched, setTouched] = useState(false); // 2枚目以降は、見ようとしてから読み込む
   const [ratios, setRatios] = useState({}); // 写真ごとの「横 ÷ 縦」
   const [width, setWidth] = useState(0);
@@ -71,26 +79,72 @@ export default function SalePhotos({ photos, name }) {
 
   // 枠の横幅を測る（画面の大きさが変わったときも）
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return undefined;
-    const observer = new ResizeObserver(() => setWidth(track.clientWidth));
-    observer.observe(track);
-    setWidth(track.clientWidth);
+    const frame = frameRef.current;
+    if (!frame) return undefined;
+    const observer = new ResizeObserver(() => setWidth(frame.clientWidth));
+    observer.observe(frame);
+    setWidth(frame.clientWidth);
     return () => observer.disconnect();
   }, []);
 
+  // ボタンは最後の次は最初へ戻る
   const go = i => {
-    const track = trackRef.current;
-    if (!track) return;
     setTouched(true);
-    const next = (i + count) % count;
-    track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+    setIndex((i + count) % count);
   };
 
-  const onScroll = e => {
-    const track = e.currentTarget;
+  // スワイプは、両端で止まる（ぐるっと回らない）
+  const step = dir => setIndex(i => Math.min(count - 1, Math.max(0, i + dir)));
+
+  const onPointerDown = e => {
+    if (count < 2 || (e.pointerType === 'mouse' && e.button !== 0)) return;
     setTouched(true);
-    setIndex(Math.min(count - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, horizontal: false };
+  };
+
+  const onPointerMove = e => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.horizontal) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; // まだ縦か横か分からない／縦のスクロール
+      d.horizontal = true;
+      setDragging(true);
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
+    d.dx = dx;
+    // 最初の写真より前・最後の写真より後ろへは、少しだけ動いて戻る
+    const atEdge = (index === 0 && dx > 0) || (index === count - 1 && dx < 0);
+    setOffset(atEdge ? dx / 3 : dx);
+  };
+
+  const onPointerEnd = e => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    if (d.horizontal) {
+      const speed = d.dx / Math.max(1, e.timeStamp - d.t);
+      if (d.dx <= -SWIPE_DISTANCE || (d.dx < -10 && speed < -SWIPE_SPEED)) step(1);
+      else if (d.dx >= SWIPE_DISTANCE || (d.dx > 10 && speed > SWIPE_SPEED)) step(-1);
+    }
+    setDragging(false);
+    setOffset(0);
+  };
+
+  // パソコンのトラックパッドで横にスクロールしたときも、1回で1枚だけ進む
+  const onWheel = e => {
+    if (count < 2 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    const w = wheel.current;
+    clearTimeout(w.timer);
+    w.timer = setTimeout(() => { w.sum = 0; w.locked = false; }, 200); // 手を止めたら、次の1枚を受け付ける
+    if (w.locked) return;
+    w.sum += e.deltaX;
+    if (Math.abs(w.sum) > 40) {
+      setTouched(true);
+      step(w.sum > 0 ? 1 : -1);
+      w.locked = true;
+    }
   };
 
   if (count === 0) return <div className="sale-photo" />;
@@ -101,11 +155,14 @@ export default function SalePhotos({ photos, name }) {
 
   return (
     <div className="sale-photos">
-      <div className="sale-photo" style={height ? { height } : undefined}
+      <div className="sale-photo" ref={frameRef} style={height ? { height } : undefined}
         aria-roledescription="carousel" aria-label={`${name}の写真`}>
-        <div className="sale-track" ref={trackRef} onScroll={count > 1 ? onScroll : undefined}>
+        <div className={`sale-track${dragging ? ' dragging' : ''}`}
+          style={{ transform: `translate3d(calc(${-index * 100}% + ${offset}px), 0, 0)` }}
+          onPointerDown={onPointerDown} onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onWheel={onWheel}>
           {photos.map((src, i) => (
-            <div className="sale-slide" key={src} aria-label={`${i + 1} / ${count}`} role="group">
+            <div className="sale-slide" key={src} aria-label={`${i + 1} / ${count}`} role="group" aria-hidden={i !== index}>
               {(i === 0 || touched || Math.abs(i - index) <= 1) && (
                 <Photo src={src} alt={i === 0 ? name : `${name}（${i + 1}枚目）`}
                   onRatio={r => setRatios(prev => (prev[src] === r ? prev : { ...prev, [src]: r }))} />
