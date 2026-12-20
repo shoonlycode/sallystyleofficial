@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // 写真のまわりの黒い帯（スクリーンショットのような写真）を見つけて、切り取った写真を作る。
 // 写真は同じサイトの /api/for-sale/photo/ から来るので、canvas で中身を読める
@@ -36,39 +36,48 @@ function trimDarkBorders(img) {
   return new Promise(resolve => out.toBlob(blob => resolve(blob && URL.createObjectURL(blob)), 'image/jpeg', 0.9));
 }
 
-// 写真1枚。黒い帯は切り取り、横長・縦長すぎる写真は、切らずに全体を見せる（うしろはぼかした同じ写真）
-function Photo({ src, alt }) {
+// 写真1枚。黒い帯は切り取り、写真は切らずに元の縦横の形のまま見せる。
+// 読み込めたら、その写真の「横 ÷ 縦」を onRatio で知らせる
+function Photo({ src, alt, onRatio }) {
   const [shown, setShown] = useState(src);
-  const [whole, setWhole] = useState(false);
   const checked = useRef(false);
   const onLoad = async e => {
     const img = e.currentTarget;
-    const ratio = img.naturalWidth / img.naturalHeight;
-    setWhole(ratio > 1.2 || ratio < 0.8);
+    if (img.naturalWidth && img.naturalHeight) onRatio(img.naturalWidth / img.naturalHeight);
     if (checked.current) return;
     checked.current = true;
     try {
       const trimmed = await trimDarkBorders(img);
-      if (trimmed) setShown(trimmed);
+      if (trimmed) setShown(trimmed); // 切り取った写真が読み込まれると、もう一度 onLoad が来て形も直る
     } catch {
       // 読めないときは、元の写真のまま
     }
   };
   return (
-    <>
-      {whole && <img className="sale-backdrop" src={shown} alt="" aria-hidden="true" />}
-      <img src={shown} alt={alt} className={whole ? 'whole' : ''} loading="lazy" draggable="false" onLoad={onLoad}
-        onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />
-    </>
+    <img src={shown} alt={alt} loading="lazy" draggable="false" onLoad={onLoad}
+      onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />
   );
 }
 
-// 1つの作品の写真たち。横にスワイプ、または左右のボタンで切り替える
+// 1つの作品の写真たち。横にスワイプ、または左右のボタン（パソコンだけ）で切り替える。
+// 枠の高さは、いま見ている写真の形に合わせて変わる
 export default function SalePhotos({ photos, name }) {
   const trackRef = useRef(null);
   const [index, setIndex] = useState(0);
   const [touched, setTouched] = useState(false); // 2枚目以降は、見ようとしてから読み込む
+  const [ratios, setRatios] = useState({}); // 写真ごとの「横 ÷ 縦」
+  const [width, setWidth] = useState(0);
   const count = photos.length;
+
+  // 枠の横幅を測る（画面の大きさが変わったときも）
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+    const observer = new ResizeObserver(() => setWidth(track.clientWidth));
+    observer.observe(track);
+    setWidth(track.clientWidth);
+    return () => observer.disconnect();
+  }, []);
 
   const go = i => {
     const track = trackRef.current;
@@ -81,31 +90,41 @@ export default function SalePhotos({ photos, name }) {
   const onScroll = e => {
     const track = e.currentTarget;
     setTouched(true);
-    setIndex(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
+    setIndex(Math.min(count - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
   };
 
   if (count === 0) return <div className="sale-photo" />;
 
+  // 写真がまだ読み込めていないあいだは、正方形にしておく
+  const ratio = ratios[photos[index]] || ratios[photos[0]] || 1;
+  const height = width ? Math.round(width / ratio) : undefined;
+
   return (
-    <div className="sale-photo" aria-roledescription="carousel" aria-label={`${name}の写真`}>
-      <div className="sale-track" ref={trackRef} onScroll={count > 1 ? onScroll : undefined}>
-        {photos.map((src, i) => (
-          <div className="sale-slide" key={src} aria-label={`${i + 1} / ${count}`} role="group">
-            {(i === 0 || touched || Math.abs(i - index) <= 1) && (
-              <Photo src={src} alt={i === 0 ? name : `${name}（${i + 1}枚目）`} />
-            )}
-          </div>
-        ))}
+    <div className="sale-photos">
+      <div className="sale-photo" style={height ? { height } : undefined}
+        aria-roledescription="carousel" aria-label={`${name}の写真`}>
+        <div className="sale-track" ref={trackRef} onScroll={count > 1 ? onScroll : undefined}>
+          {photos.map((src, i) => (
+            <div className="sale-slide" key={src} aria-label={`${i + 1} / ${count}`} role="group">
+              {(i === 0 || touched || Math.abs(i - index) <= 1) && (
+                <Photo src={src} alt={i === 0 ? name : `${name}（${i + 1}枚目）`}
+                  onRatio={r => setRatios(prev => (prev[src] === r ? prev : { ...prev, [src]: r }))} />
+              )}
+            </div>
+          ))}
+        </div>
+        {count > 1 && (
+          <>
+            <button type="button" className="sale-prev" aria-label="前の写真" onClick={() => go(index - 1)}>‹</button>
+            <button type="button" className="sale-next" aria-label="次の写真" onClick={() => go(index + 1)}>›</button>
+            <span className="sale-count" aria-hidden="true">{index + 1} / {count}</span>
+          </>
+        )}
       </div>
       {count > 1 && (
-        <>
-          <button type="button" className="sale-prev" aria-label="前の写真" onClick={() => go(index - 1)}>‹</button>
-          <button type="button" className="sale-next" aria-label="次の写真" onClick={() => go(index + 1)}>›</button>
-          <div className="sale-dots" aria-hidden="true">
-            {photos.map((src, i) => <span key={src} className={i === index ? 'on' : ''} />)}
-          </div>
-          <span className="sale-count" aria-hidden="true">{index + 1} / {count}</span>
-        </>
+        <div className="sale-dots" aria-hidden="true">
+          {photos.map((src, i) => <span key={src} className={i === index ? 'on' : ''} />)}
+        </div>
       )}
     </div>
   );
