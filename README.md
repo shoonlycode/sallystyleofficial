@@ -28,6 +28,9 @@
 - `worker/index.js`：Notion のデータベース「販売中の作品」を読んでページに渡す、サーバー側の処理
 - `worker/notion-mock.mjs`：パソコンで確認するときだけ使う見本データ（公開されない）
 - `wrangler.jsonc`：Cloudflare Workers の設定
+- `app/src/router.jsx`：作品ページ（`/item/〇〇`）やご購入についてのページの切り替え
+- `app/src/pages/ItemPage.jsx`：作品ひとつのページ。Notion の「購入リンク」（Stripe）が入っていると「購入する」ボタンが出る
+- `app/src/pages/TextPages.jsx`：特定商取引法にもとづく表記（`/legal`）・ご購入について（`/guide`）・個人情報の取り扱い（`/privacy`）。中身の名前や送料は `app/src/data.js` の `LEGAL` で直す
 - `top.png`、`moss2.webp` 〜 `moss5.webp`：以前のトップなどで使った画像
 
 ## 今後の予定

@@ -234,3 +234,39 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) { .footer-top { grid-template-columns: 1fr; } }
 
 .phrase { display: inline-block; }
+
+/* ---------- 作品ページ・ご購入についてなどのページ（2026年12月20日） ---------- */
+.page { padding-top: clamp(110px, 14vw, 150px); padding-bottom: clamp(40px, 8vw, 80px); }
+.page-back { margin: 0 0 24px; font-size: 14px; }
+.page-back a { color: var(--muted); text-decoration: none; }
+.page-back a:hover { color: var(--ink); }
+.page-title { font-size: clamp(22px, 3vw, 30px); font-weight: 500; margin: 0 0 32px; }
+.sale-name a { text-decoration: none; }
+.sale-name a:hover { text-decoration: underline; }
+.pill-links a.pill-main { background: var(--moss); border-color: var(--moss); color: #fff; }
+.pill-links a.pill-main:hover { background: var(--ink); }
+.item-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+.item-name { font-size: clamp(20px, 2.6vw, 26px); font-weight: 500; line-height: 1.6; margin: 0 0 8px; }
+.item-price { font-size: 26px; margin-bottom: 16px; }
+.item-note { margin: 0 0 12px; }
+.item-made { margin: 0 0 24px; padding: 14px 18px; background: var(--paper-2); border-radius: 4px; font-size: 14px; color: var(--muted); }
+.item-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.item-actions .button-solid { background: var(--moss); color: #fff; }
+.item-actions .button-solid:hover { background: var(--ink); }
+.button-line { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; padding: 12px 28px; font-size: 14px; text-decoration: none; transition: background 0.3s, color 0.3s; }
+.button-line:hover { background: var(--ink); color: var(--paper); }
+.item-small { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.item-shops { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .item-layout { grid-template-columns: 1fr; } .item-actions a { flex: 1 1 100%; justify-content: center; } }
+.text-page { max-width: 820px; }
+.text-page h2 { font-size: 18px; font-weight: 500; margin: 36px 0 8px; }
+.text-page p, .text-page li { font-size: 15px; }
+.legal-list { margin: 0; border-top: 1px solid var(--line); }
+.legal-list div { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.legal-list dt { font-weight: 500; }
+.legal-list dd { margin: 0; }
+@media (max-width: 640px) { .legal-list div { grid-template-columns: 1fr; gap: 4px; } }
+mark.todo { background: #fff3b0; color: #6b4e00; padding: 0 4px; border-radius: 2px; }
+.footer-legal { max-width: var(--max); margin: 32px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 13px; }
+.footer-legal a { text-decoration: none; opacity: 0.75; }
+.footer-legal a:hover { opacity: 1; text-decoration: underline; }

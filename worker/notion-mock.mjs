@@ -8,7 +8,7 @@ import { readFile } from "node:fs/promises";
 const ORIGIN = "http://127.0.0.1:8788";
 const text = (s) => (s ? [{ plain_text: s }] : []);
 
-function row(n, status, name, { photo, photos = photo ? [photo] : [], urls = [], price = null, note = "", order = null, back = false }) {
+function row(n, status, name, { photo, photos = photo ? [photo] : [], urls = [], price = null, note = "", order = null, back = false, buy = null }) {
   const files = photos.map((f) => ({ name: f, type: "file", file: { url: `${ORIGIN}/${f}` } }));
   return {
     status,
@@ -24,6 +24,7 @@ function row(n, status, name, { photo, photos = photo ? [photo] : [], urls = [],
         ひとこと: { rich_text: text(note) },
         並び順: { number: order },
         後ろに表示: { checkbox: back },
+        購入リンク: { url: buy },
       },
     },
   };
@@ -37,6 +38,7 @@ const ROWS = [
   }),
   row(3, "販売中", "【見本】シダと苔の苔テラリウム（写真3枚）", {
     photos: ["moss2.webp", "moss3.webp", "moss4.webp"], price: 12000, note: "ひとことは空でも大丈夫です。", order: 1,
+    buy: "https://buy.stripe.com/test_mock",
     urls: ["https://auctions.yahoo.co.jp/", "https://item.fril.jp/"],
   }),
   row(4, "販売中", "【見本】写真も価格もない作品", { order: 3, urls: ["https://minne.com/"] }),

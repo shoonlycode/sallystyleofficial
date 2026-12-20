@@ -1,5 +1,6 @@
 import Logo from './Logo.jsx';
 import { CONTACT_URL, SHOPS, SNS } from '../data.js';
+import { Link } from '../router.jsx';
 
 // フッター。下に大きく「sally_style」の文字を置く
 export default function Footer() {
@@ -27,6 +28,11 @@ export default function Footer() {
       <p className="footer-wordmark" aria-hidden="true">
         <Logo className="footer-mark" />sally_style
       </p>
+      <nav className="footer-legal" aria-label="ご購入についての案内">
+        <Link to="/guide">ご購入について</Link>
+        <Link to="/legal">特定商取引法にもとづく表記</Link>
+        <Link to="/privacy">個人情報の取り扱い</Link>
+      </nav>
       <p className="footer-copy">&copy; 2026 sally_style. All rights reserved.</p>
     </footer>
   );

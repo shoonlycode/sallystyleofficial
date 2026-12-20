@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import SectionTitle from './SectionTitle.jsx';
 import SalePhotos from './SalePhotos.jsx';
+import { Link } from '../router.jsx';
 
 const STEP = 6; // 1回に出す件数
 
@@ -42,11 +43,14 @@ export default function ForSale({ items }) {
           <li key={item.photos[0] || item.name} className="sale-card" tabIndex={-1}>
             <SalePhotos photos={item.photos} name={item.name} />
             <div className="sale-body">
-              <h3 className="sale-name">{item.name}</h3>
+              <h3 className="sale-name"><Link to={`/item/${item.id}`}>{item.name}</Link></h3>
               {item.price !== null && <p className="sale-price">{item.price.toLocaleString('ja-JP')}<span>円</span></p>}
               {item.note && <p className="sale-note">{item.note}</p>}
-              {item.links.length > 0 && (
+              {(
                 <div className="sale-links pill-links">
+                  <Link to={`/item/${item.id}`} className="pill-main" aria-label={`${item.name}の詳しいページ`}>
+                    {item.buyUrl ? '詳しく見る・購入' : '詳しく見る・質問'}
+                  </Link>
                   {item.links.map(link => (
                     <a key={link.url} href={link.url} target="_blank" rel="noopener" aria-label={`${item.name}を${link.label}`}>
                       {link.label} <span aria-hidden="true">↗</span>

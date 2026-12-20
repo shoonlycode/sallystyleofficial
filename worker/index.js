@@ -8,7 +8,7 @@ const DATA_SOURCE_ID = "435651d5-035c-8131-9438-000bf2036b44";
 const NOTION_VERSION = "2026-12-01";
 // Notion を読む間隔。写真のURLは1時間で切れるので、それより短くしておく
 const CACHE_MS = 5 * 60 * 1000;
-const PROPERTIES = ["作品名", "写真", "URL", "価格", "ひとこと", "並び順", "後ろに表示"];
+const PROPERTIES = ["作品名", "写真", "URL", "価格", "ひとこと", "並び順", "後ろに表示", "購入リンク"];
 // 1つの作品で出す写真の最大枚数
 const MAX_PHOTOS = 10;
 
@@ -43,16 +43,17 @@ export default {
 
 async function listResponse(env) {
   const items = await getItems(env);
-  const body = items.map(({ id, name, price, note, links, photoUrls, version }) => {
+  const body = items.map(({ id, name, price, note, links, buyUrl, photoUrls, version }) => {
     const photos = photoUrls.map((_, n) => `/api/for-sale/photo/${id}/${n}?v=${version}`);
-    return { name, price, note, links, photos, photo: photos[0] ?? null };
+    // id は作品ページ（/item/<id>）のURLに使う。Notion のページの番号で、秘密ではない
+    return { id: id.replaceAll("-", ""), name, price, note, links, buyUrl, photos, photo: photos[0] ?? null };
   });
   return json({ items: body }, 200, "public, max-age=60");
 }
 
 // 販売中の作品の写真だけを返す（売れた・非公開の写真は出さない）
 async function photoResponse(id, n, env) {
-  const item = (await getItems(env)).find((it) => it.id === id);
+  const item = (await getItems(env)).find((it) => it.id.replaceAll("-", "") === id.replaceAll("-", ""));
   const photoUrl = item?.photoUrls[n];
   if (!photoUrl) return json({ error: "not_found" }, 404);
   const res = await fetch(photoUrl);
@@ -148,6 +149,7 @@ function toItem(page) {
     price: p["価格"]?.number ?? null,
     note: plain(p["ひとこと"]?.rich_text),
     links: toLinks(plain(p["URL"]?.rich_text)),
+    buyUrl: stripeUrl(p["購入リンク"]?.url),
     photoUrls,
     version: Date.parse(page.last_edited_time) || 0, // 写真を変えたら新しい写真が出るように
     order: p["並び順"]?.number ?? Infinity, // 空なら後ろへ
@@ -172,6 +174,13 @@ function toLinks(text) {
     if (!links.has(key)) links.set(key, { url, label: shop ?? "出品ページを見る" });
   }
   return [...links.values()];
+}
+
+// 「購入リンク」は Stripe の支払いページだけを通す（打ち間違いや、ほかのサイトへのリンクを出さない）
+function stripeUrl(url) {
+  if (!url || !URL.canParse(url)) return null;
+  const u = new URL(url);
+  return u.protocol === "https:" && (u.hostname === "buy.stripe.com" || u.hostname === "checkout.stripe.com") ? u.href : null;
 }
 
 function shopLabel(host) {

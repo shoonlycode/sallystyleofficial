@@ -10,6 +10,8 @@
     // 組み立てたサイト（dist/）を配信する
     "directory": "./dist",
     "binding": "ASSETS",
+    // /item/〇〇 や /legal などのページは、ファイルがなくても index.html を返して React が表示する
+    "not_found_handling": "single-page-application",
     // /api/ で始まるURLだけ worker/index.js が答える
     "run_worker_first": ["/api/*"]
   },
