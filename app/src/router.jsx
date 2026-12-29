@@ -9,7 +9,7 @@ export function navigate(to) {
 }
 
 export function usePath() {
-  const [path, setPath] = useState(window.location.pathname);
+  const [path, setPath] = useState(typeof window === 'undefined' ? '/' : window.location.pathname);
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname);
     window.addEventListener('popstate', onPop);
