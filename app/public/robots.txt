@@ -1,6 +1,8 @@
-# 検索エンジンへの案内：サイト全体を見てOK。/api/ はデータ用なので見なくてよい
+# 検索エンジンへの案内：サイト全体を見てOK。/api/ はデータ用なので見なくてよいが、
+# 「販売中の作品」の一覧と写真（/api/for-sale）は、ページを正しく読んでもらうために許可する
 User-agent: *
 Allow: /
 Disallow: /api/
+Allow: /api/for-sale
 
 Sitemap: https://sallystyleofficial.uralab.workers.dev/sitemap.xml

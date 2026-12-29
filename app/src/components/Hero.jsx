@@ -49,7 +49,7 @@ export default function Hero() {
         ))}
       </div>
       <div className="hero-inner">
-        <p className="hero-kicker">sally_style — Moss Terrarium</p>
+        <p className="hero-kicker">サリースタイルの苔テラリウム</p>
         <BlurText
           text="Moss Terrarium"
           className="hero-title"
