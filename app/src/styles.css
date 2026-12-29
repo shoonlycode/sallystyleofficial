@@ -206,10 +206,14 @@ button { font: inherit; color: inherit; }
 .row-buttons { display: flex; gap: 8px; margin-bottom: 16px; }
 .row-buttons button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); font-size: 20px; line-height: 1; cursor: pointer; touch-action: manipulation; transition: background 0.3s; }
 .row-buttons button:hover { background: var(--paper-2); }
-.note-row { display: flex; gap: 24px; align-items: center; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.note-row::-webkit-scrollbar { display: none; }
+.note-row { overflow: hidden; overflow: clip; }
+.note-track { display: flex; gap: 24px; align-items: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+.note-track.dragging { transition: none; }
+@media (prefers-reduced-motion: reduce) { .note-track { transition: none; } }
 /* note の記事はパソコンで2件ずつ、スマホでは1件ずつ。カードは note が決めた最大幅(494px)まで */
-.note-card { flex: 0 0 calc((100% - 24px) / 2); scroll-snap-align: start; }
+.note-card { position: relative; flex: 0 0 calc((100% - 24px) / 2); }
+.note-link { position: absolute; inset: 0; -webkit-touch-callout: none; }
+.note-link:focus-visible { outline: 2px solid var(--leaf-deep); outline-offset: -2px; }
 .note-embed { display: block; width: 100%; max-width: 494px; margin: 0 auto; border: 0; }
 @media (max-width: 860px) { .note-card { flex-basis: 100%; } }
 
