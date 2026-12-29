@@ -12,7 +12,7 @@ function questionUrl(name) {
   return url.href;
 }
 
-// 作品ひとつのページ（/item/<id>）。写真・値段・説明と、「購入する」「質問する」のボタン
+// 作品ひとつのページ（/item/<id>）。写真・説明と、「購入する」「質問する」のボタン
 export default function ItemPage({ id, items }) {
   const item = items?.find(it => it.id === id);
 
@@ -40,9 +40,6 @@ export default function ItemPage({ id, items }) {
         </div>
         <div className="item-body">
           <h1 className="item-name">{item.name}</h1>
-          {item.price !== null && (
-            <p className="sale-price item-price">{item.price.toLocaleString('ja-JP')}<span>円（税込・送料別）</span></p>
-          )}
           {item.note && <p className="item-note">{item.note}</p>}
           <p className="item-made">{MADE_TO_ORDER_NOTE}</p>
 

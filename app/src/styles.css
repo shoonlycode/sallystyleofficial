@@ -245,7 +245,6 @@ button { font: inherit; color: inherit; }
 .pill-links a.pill-main:hover { background: var(--ink); }
 .item-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
 .item-name { font-size: clamp(20px, 2.6vw, 26px); font-weight: 500; line-height: 1.6; margin: 0 0 8px; }
-.item-price { font-size: 26px; margin-bottom: 16px; }
 .item-note { margin: 0 0 12px; }
 .item-made { margin: 0 0 24px; padding: 14px 18px; background: var(--paper-2); border-radius: 4px; font-size: 14px; color: var(--muted); }
 .item-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
