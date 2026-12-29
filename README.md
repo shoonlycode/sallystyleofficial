@@ -27,6 +27,7 @@
 - `for-sale.js`：「販売中の作品」欄を表示するスクリプト
 - `worker/index.js`：Notion のデータベース「販売中の作品」を読んでページに渡す、サーバー側の処理
 - `worker/notion-mock.mjs`：パソコンで確認するときだけ使う見本データ（公開されない）
+- `scripts/prerender.mjs`：公開用に組み立てるとき、トップページの文章を先にHTMLへ書き込む処理（検索エンジンが読みやすいように）
 - `wrangler.jsonc`：Cloudflare Workers の設定
 - `app/src/router.jsx`：作品ページ（`/item/〇〇`）やご購入についてのページの切り替え
 - `app/src/pages/ItemPage.jsx`：作品ひとつのページ。Notion の「購入リンク」（Stripe）が入っていると「購入する」ボタンが出る

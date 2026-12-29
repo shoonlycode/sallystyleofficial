@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>sally_style｜苔テラリウム作品紹介 ― 手のひらに広がる、小さな自然の世界</title>
-  <meta name="description" content="苔テラリウム作家 sally_style の作品紹介サイト。ガラスの器に苔やシダ、流木、化石を閉じこめた、世界にひとつの小さな自然。作品はCreema・minne・メルカリ・ラクマで販売しています。">
+  <title>sally_style（サリースタイル）｜苔テラリウムの作品紹介</title>
+  <meta name="description" content="苔テラリウム作家 sally_style（サリースタイル）の作品紹介サイト。ガラスの器に苔やシダ、流木、化石を閉じこめた、世界にひとつの小さな自然。作品はCreema・minne・メルカリ・ラクマで販売しています。">
   <link rel="canonical" href="https://sallystyleofficial.uralab.workers.dev/">
   <!-- Google Search Console の持ち主確認（消すと確認が外れる） -->
   <meta name="google-site-verification" content="k_MOEjNTnM18GbQwMIN2DUayYHolt1c2vlvV3BCksQA">
@@ -25,20 +25,22 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "sally_style",
-    "alternateName": "sally_style 苔テラリウム",
+    "alternateName": ["サリースタイル", "sallystyle", "sally_style 苔テラリウム"],
     "url": "https://sallystyleofficial.uralab.workers.dev/",
     "inLanguage": "ja",
     "description": "苔テラリウム作家 sally_style の作品紹介サイト",
     "publisher": {
       "@type": "Organization",
       "name": "sally_style",
+      "alternateName": "サリースタイル",
       "url": "https://sallystyleofficial.uralab.workers.dev/",
       "logo": "https://sallystyleofficial.uralab.workers.dev/images/logo/mark-circle.png",
       "sameAs": [
         "https://www.instagram.com/sally._style/",
         "https://note.com/sally720",
         "https://www.creema.jp/c/2020_surrey/item/display",
-        "https://minne.com/@cokemomo-sar"
+        "https://minne.com/@cokemomo-sar",
+        "https://fril.jp/shop/sally_style"
       ]
     }
   }
@@ -51,10 +53,14 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" as="image" href="/images/hero/hero-01.webp" media="(min-width: 601px)">
   <link rel="preload" as="image" href="/images/hero/hero-01-sp.webp" media="(max-width: 600px)">
+  <!-- JavaScript が動かないときも、文章と写真が見えるようにする（ふだんは動きをつけて出すため、最初は隠している） -->
+  <noscript><style>#root [style*="hidden"], #root [style*="opacity:0"] { visibility: visible !important; opacity: 1 !important; filter: none !important; transform: none !important; }</style></noscript>
 </head>
 <body>
   <div id="root"></div>
-  <noscript>このサイトを見るには JavaScript をオンにしてください。</noscript>
+  <!-- root の中には、公開用に組み立てるとき（scripts/prerender.mjs）トップページの文章が入る。トップ以外のURLでは使わないので消す -->
+  <script>if (location.pathname !== '/') document.getElementById('root').textContent = '';</script>
+  <noscript>JavaScript をオンにすると、販売中の作品も見られます。</noscript>
   <script type="module" src="/src/main.jsx"></script>
   <!-- 訪問者の計測（Cloudflare Web Analytics。クッキーは使わない）。本番のURLで開いたときだけ動かし、ST・ステージングでの確認は数えない -->
   <script>
