@@ -1,3 +1,4 @@
+import AnalyticsNote from './AnalyticsNote.jsx';
 import Logo from './Logo.jsx';
 import { CONTACT_URL, SHOPS, SNS } from '../data.js';
 
@@ -27,6 +28,7 @@ export default function Footer() {
       <p className="footer-wordmark" aria-hidden="true">
         <Logo className="footer-mark" />sally_style
       </p>
+      <AnalyticsNote />
       <p className="footer-copy">&copy; 2026 sally_style. All rights reserved.</p>
     </footer>
   );
