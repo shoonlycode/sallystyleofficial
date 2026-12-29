@@ -74,5 +74,21 @@
       document.body.appendChild(cfBeacon);
     }
   </script>
+  <!-- 訪問者の計測（Google アナリティクス。クッキーを使う）。上と同じく本番のURLだけで動かす。広告向けの機能は使わない。
+       使っていることのお知らせは app/src/components/AnalyticsNote.jsx（この計測を消すまで消さない） -->
+  <script>
+    // 番号はどちらも公開してよい値。GTM-… は Google が配るタグの番号、送り先の測定IDは G-67FVY9C430
+    if (location.hostname === "sallystyleofficial.uralab.workers.dev") {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      // 設定は gtag("js") より前に書く決まり
+      gtag("set", { cookie_domain: location.hostname, allow_google_signals: false, allow_ad_personalization_signals: false });
+      gtag("js", new Date());
+      var gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W3K64QPC";
+      document.head.appendChild(gaScript);
+    }
+  </script>
 </body>
 </html>

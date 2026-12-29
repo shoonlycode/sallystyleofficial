@@ -1,3 +1,4 @@
+import AnalyticsNote from './AnalyticsNote.jsx';
 import Logo from './Logo.jsx';
 import { CONTACT_URL, SHOPS, SNS } from '../data.js';
 import { Link } from '../router.jsx';
@@ -33,6 +34,7 @@ export default function Footer() {
         <Link to="/legal">特定商取引法にもとづく表記</Link>
         <Link to="/privacy">個人情報の取り扱い</Link>
       </nav>
+      <AnalyticsNote />
       <p className="footer-copy">&copy; 2026 sally_style. All rights reserved.</p>
     </footer>
   );

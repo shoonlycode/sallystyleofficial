@@ -232,6 +232,9 @@ button { font: inherit; color: inherit; }
 .footer-mark { width: 0.62em; height: 0.62em; flex: none; }
 .footer-copy { max-width: var(--max); margin: 28px auto 0; font-family: var(--en); font-size: 12px; letter-spacing: 0.12em; opacity: 0.6; text-align: center; }
 @media (max-width: 760px) { .footer-top { grid-template-columns: 1fr; } }
+.analytics-note { max-width: 720px; margin: 28px auto 0; font-size: 13px; line-height: 1.9; }
+.analytics-note summary { width: fit-content; margin: 0 auto; padding: 8px; cursor: pointer; opacity: 0.75; }
+.analytics-note p { margin: 10px 0 0; }
 
 .phrase { display: inline-block; }
 
