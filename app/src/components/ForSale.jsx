@@ -36,14 +36,13 @@ export default function ForSale({ items }) {
   return (
     <section className="section for-sale" id="for-sale">
       <SectionTitle no="03" en="For Sale" ja="販売中の作品" />
-      <p className="section-lead">送料はお店によって異なります。各お店のページでご確認ください。</p>
+      <p className="section-lead">価格と送料は、各お店のページでご確認ください。</p>
       <ul className="sale-list" ref={listRef}>
         {items.slice(0, shown).map(item => (
           <li key={item.photos[0] || item.name} className="sale-card" tabIndex={-1}>
             <SalePhotos photos={item.photos} name={item.name} />
             <div className="sale-body">
               <h3 className="sale-name">{item.name}</h3>
-              {item.price !== null && <p className="sale-price">{item.price.toLocaleString('ja-JP')}<span>円</span></p>}
               {item.note && <p className="sale-note">{item.note}</p>}
               {item.links.length > 0 && (
                 <div className="sale-links pill-links">

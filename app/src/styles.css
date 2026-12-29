@@ -170,10 +170,8 @@ button { font: inherit; color: inherit; }
 }
 .sale-body { padding-top: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .sale-name { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.6; }
-.sale-price { margin: 0; font-family: var(--en); font-size: 20px; letter-spacing: 0.04em; }
-.sale-price span { font-family: var(--ja); font-size: 13px; margin-left: 2px; }
 .sale-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
-.sale-links { padding-top: 6px; } /* 名前・値段のすぐ下に詰める（下にそろえない） */
+.sale-links { padding-top: 6px; } /* 名前のすぐ下に詰める（下にそろえない） */
 @media (max-width: 900px) { .sale-list { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) {
   .sale-prev, .sale-next { display: none; } /* スマホはスワイプで進むので、左右のボタンは出さない */

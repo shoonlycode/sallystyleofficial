@@ -43,9 +43,10 @@ export default {
 
 async function listResponse(env) {
   const items = await getItems(env);
-  const body = items.map(({ id, name, price, note, links, photoUrls, version }) => {
+  // 値段は並び順を決めるためだけに使い、サイトには出さない（ここで渡さない）
+  const body = items.map(({ id, name, note, links, photoUrls, version }) => {
     const photos = photoUrls.map((_, n) => `/api/for-sale/photo/${id}/${n}?v=${version}`);
-    return { name, price, note, links, photos, photo: photos[0] ?? null };
+    return { name, note, links, photos, photo: photos[0] ?? null };
   });
   return json({ items: body }, 200, "public, max-age=60");
 }
