@@ -43,10 +43,11 @@ export default {
 
 async function listResponse(env) {
   const items = await getItems(env);
-  const body = items.map(({ id, name, price, note, links, buyUrl, photoUrls, version }) => {
+  // 値段は並び順を決めるためだけに使い、サイトには出さない（ここで渡さない）
+  const body = items.map(({ id, name, note, links, buyUrl, photoUrls, version }) => {
     const photos = photoUrls.map((_, n) => `/api/for-sale/photo/${id}/${n}?v=${version}`);
     // id は作品ページ（/item/<id>）のURLに使う。Notion のページの番号で、秘密ではない
-    return { id: id.replaceAll("-", ""), name, price, note, links, buyUrl, photos, photo: photos[0] ?? null };
+    return { id: id.replaceAll("-", ""), name, note, links, buyUrl, photos, photo: photos[0] ?? null };
   });
   return json({ items: body }, 200, "public, max-age=60");
 }
