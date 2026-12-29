@@ -16,7 +16,7 @@ export default function About() {
         </FadeContent>
         <FadeContent blur duration={1.2} delay={0.2} className="about-text">
           <p>
-            苔テラリウム作家 sally_style の作品紹介サイトです。
+            苔テラリウム作家 sally_style（サリースタイル）の作品紹介サイトです。
             作品は Creema・minne・メルカリ・ラクマで販売しています。
           </p>
         </FadeContent>
